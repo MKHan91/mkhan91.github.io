@@ -378,7 +378,6 @@ var { font-style: italic; }
 .head__lede { margin-top: 1rem; font-size: 1.25rem; font-weight: 500; line-height: 1.6; color: var(--ink-2); max-width: 44em; }
 .head__lede .hl-red { font-weight: 650; }
 .head__link { margin-top: 0.5rem; font-size: 0.9375rem; }
-.head__period { margin-top: 0.75rem; color: var(--muted); }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2rem, 5vw, 3rem); align-items: start; }
 

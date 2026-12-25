@@ -39,7 +39,9 @@ delegated: 정적 HTML/CSS (빌드 도구 없음). GitHub Pages의 `mkhan91.gith
 - 원본의 문구와 수치는 바꾸지 않는다. 명백한 오탈자만 고친다.
 - 복잡한 아키텍처 도식과 결과 이미지는 원본에서 잘라 낸 이미지를 쓴다. 배경은 흰색으로 맞춘다.
 - 방문자가 기억해야 할 한 가지(사용자 확인): "문제 정의부터 배포까지".
-- 미정: 원본 목차에 이름만 있는 "Workout Pose Estimation & Tracking", "해커스 · 자율주행 강의"의 상세 내용. 석사 논문 멘토링의 기술 스택. 영어판.
+- 석사 논문 멘토링의 기술 스택은 Python, Pytorch다. (사용자 확인)
+- 깊이 추정 데모 영상 링크는 `youtube.com/watch?v=2fPdZYzx9Cg`가 맞다. (사용자 확인)
+- 미정: 원본 목차에 이름만 있는 "Workout Pose Estimation & Tracking", "해커스 · 자율주행 강의"의 상세 내용. 영어판.
 
 ## Brand Commitments
 
