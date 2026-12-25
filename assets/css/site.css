@@ -275,7 +275,6 @@ var { font-style: italic; }
 .sec__lead { margin-top: -0.75rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); color: var(--ink-2); max-width: 44em; }
 
 .band { margin-top: clamp(3.5rem, 8vw, 6rem); padding-block: clamp(3rem, 7vw, 5rem); background: var(--bg-soft); border-block: 1px solid var(--line); }
-.band + .wrap > .cta { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .band .sec { padding-top: 0; }
 .hero-bg + .band { margin-top: 0; }
 
@@ -311,7 +310,6 @@ var { font-style: italic; }
 .flowsteps > li:last-child::after { background: var(--accent); }
 .flowsteps .n { color: var(--accent); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .flowsteps h3 { font-size: 1.375rem; font-weight: 700; margin-top: 0.1rem; }
-.flowsteps__names { margin-top: 0.6rem; display: grid; gap: 0.35rem; font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
 
 /* ---------- home: project cards ---------- */
 
