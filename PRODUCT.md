@@ -30,7 +30,7 @@ delegated: 정적 HTML/CSS (빌드 도구 없음). GitHub Pages의 `mkhan91.gith
 - 원본: Canva 발표 자료(16:9, 38장). PDF 제출이 필요한 곳에는 원본을 계속 쓴다.
 - 구조(사용자 확인): 홈 + 프로젝트별 상세 페이지 6개.
 - 홈 순서: 소개와 핵심 수치 → 문제 정의부터 배포까지(다섯 단계) → 프로젝트 → 대학원 연구 경험 → 회사 경력 → 연락처.
-- 프로젝트 순서: 현재 회사 프로젝트를 먼저(Portrait Segmentation, Multi-view 3D Pose, Feet Detection), 이어서 대학원 연구(MDE, Semantic Segmentation), 개인 프로젝트(석사 논문 멘토링).
+- 프로젝트 순서(사용자 확인): 원본 PDF 순서를 따른다. 대학원 연구(MDE, Semantic Segmentation) → 회사 경력(Feet Detection, Multi-view 3D Pose, Portrait Segmentation) → 개인 프로젝트(석사 논문 멘토링). 회사 경력도 OnePredict → HUINNO → DEEPIXEL 순서로 적는다.
 
 ## Capabilities and Constraints
 
