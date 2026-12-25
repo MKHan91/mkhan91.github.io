@@ -289,10 +289,16 @@
           </div>
         </div>
 
-        <figure class="fig fig--zoom fig--scroll fig--scroll-s fig--still">
-          <div class="fig__pan" tabindex="0" role="group" aria-label="영상 장면 비교 그림">
-            <a href="../assets/img/portrait/video-still.webp"><img src="../assets/img/portrait/video-still.webp" width="2601" height="944" loading="lazy" alt="계단 앞에 선 사람의 영상 한 장면. 왼쪽부터 RGB 원본, 후처리 없는 추론 마스크(Inference, No Post-processing), 원본에 겹친 Overlay"></a>
+        <figure class="fig fig--scroll fig--scroll-s fig--still">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="영상 장면 비교">
+            <div class="strip">
+              <p class="strip__labels"><span>RGB</span><span>Inference (No Post-processing)</span><span>Overlay</span></p>
+              <video class="clip" muted loop playsinline controls preload="none" width="1456" height="486" poster="../assets/img/portrait/qualitative-poster.webp" aria-label="계단 앞에 선 사람의 영상. 왼쪽부터 RGB 원본, 후처리 없는 추론 마스크, 원본에 겹친 Overlay가 나란히 재생된다.">
+                <source src="../assets/video/portrait/qualitative.mp4" type="video/mp4">
+              </video>
+            </div>
           </div>
+          <figcaption>* 자세히 보기 위해 의도적으로 느리게 play</figcaption>
         </figure>
       </section>
 
@@ -327,5 +333,6 @@
       <p><a href="#main">맨 위로</a></p>
     </div>
   </footer>
+  <script src="../assets/js/clips.js" defer></script>
 </body>
 </html>

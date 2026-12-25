@@ -74,7 +74,7 @@ body {
 
 ::selection { background: var(--accent-line); }
 
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -454,7 +454,10 @@ var { font-style: italic; }
 .fig img { margin-inline: auto; border-radius: 8px; }
 .fig figcaption { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.55; color: var(--muted); text-align: center; }
 .fig__video { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--ink); }
-.fig__video iframe, .fig__video video { display: block; width: 100%; height: 100%; border: 0; }
+.fig__video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.clip { width: 100%; margin-inline: auto; border-radius: 8px; background: var(--bg-soft); }
+.clip--framed { border: 1px solid var(--line); }
+.strip__labels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink-2); text-align: center; }
 .fig figcaption b { color: var(--ink); font-weight: 600; }
 .fig--left img { margin-inline: 0; }
 .fig--left figcaption { text-align: left; }
@@ -658,7 +661,7 @@ img.w-s, img.w-m { margin-inline: 0; }
   .bench > :first-child .fig img { max-width: 13rem; }
   .fig--scroll .fig__pan img { min-width: 46rem; }
   .fig--scroll .diagram { min-width: 62rem; }
-  .fig--scroll-s .fig__pan img { min-width: 34rem; }
+  .fig--scroll-s .fig__pan img, .fig--scroll-s .strip { min-width: 34rem; }
   .pair--results { row-gap: 2.5rem; }
   .fig__pan::after,
   .table-scroll:has(.t-spec)::after {

@@ -279,15 +279,21 @@
         <p class="note"><span class="c-right">* 오른발</span>: 파란색, <span class="c-left">왼발</span>: 빨간색</p>
         <div class="results-3">
           <figure class="fig">
-            <img src="../assets/img/feet/result-general.webp" width="1140" height="642" loading="lazy" alt="카펫 위 양발 검출 결과. 왼발은 빨간색, 오른발은 파란색 마스크와 3D 상자로 표시되어 있다.">
+            <video class="clip" muted loop playsinline controls preload="none" width="506" height="284" poster="../assets/img/feet/result-general-poster.webp" aria-label="카펫 위 양발 검출 결과 영상. 왼발은 빨간색, 오른발은 파란색 마스크와 3D 상자로 표시된다.">
+              <source src="../assets/video/feet/result-general.mp4" type="video/mp4">
+            </video>
             <figcaption><b>일반적인 결과</b></figcaption>
           </figure>
           <figure class="fig">
-            <img src="../assets/img/feet/result-corner1.webp" width="1140" height="642" loading="lazy" alt="나무 바닥 위 양발 검출 결과. 발 방향이 돌아간 상황에서도 좌우 발이 따로 검출되어 있다.">
+            <video class="clip" muted loop playsinline controls preload="none" width="506" height="284" poster="../assets/img/feet/result-corner1-poster.webp" aria-label="나무 바닥 위 양발 검출 결과 영상. 발 방향이 돌아가는 상황에서도 좌우 발이 따로 검출된다.">
+              <source src="../assets/video/feet/result-corner1.mp4" type="video/mp4">
+            </video>
             <figcaption><b>Corner Case 1</b><br>특정 방향의 발을 반대 방향으로 회전 하면서 반대 방향의 발이 사라지는 경우</figcaption>
           </figure>
           <figure class="fig">
-            <img src="../assets/img/feet/result-edge2.webp" width="657" height="1170" loading="lazy" alt="풀밭에서 3인칭 시점으로 찍은 양발 검출 결과. 오른발은 파란색, 왼발은 빨간색 상자와 키포인트로 표시되어 있다.">
+            <video class="clip" muted loop playsinline controls preload="none" width="290" height="518" poster="../assets/img/feet/result-edge2-poster.webp" aria-label="풀밭에서 3인칭 시점으로 찍은 양발 검출 결과 영상. 오른발은 파란색, 왼발은 빨간색 상자와 키포인트로 표시된다.">
+              <source src="../assets/video/feet/result-edge2.mp4" type="video/mp4">
+            </video>
             <figcaption><b>Edge Case 2</b><br>3인칭 시점에서 self-occlusion (발이 발에 의해 가려지는 경우)</figcaption>
           </figure>
         </div>
@@ -307,5 +313,6 @@
       <p><a href="#main">맨 위로</a></p>
     </div>
   </footer>
+  <script src="../assets/js/clips.js" defer></script>
 </body>
 </html>
