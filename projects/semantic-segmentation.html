@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic Segmentation | 한명규 Han Myungkyu</title>
+  <meta name="description" content="Semantic Segmentation with Multi-scale Dilated Convolution of Dense Structure. DenseASPP에 5x5 확장 커널 branch를 병렬로 추가해 CityScapes에서 76.60%를 77.40%로 높인 연구.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Semantic Segmentation | 한명규">
+  <meta property="og:url" content="https://mkhan91.github.io/projects/semantic-segmentation.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdfbf5'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%235e17eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-section="research">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="mast">
+    <div class="wrap mast__in">
+      <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
+      <nav class="mast__nav" aria-label="주요 메뉴">
+        <a href="../index.html#contents">목차</a>
+        <a href="../index.html#research" aria-current="true">대학원 연구</a>
+        <a href="../index.html#career">회사 경력</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <nav aria-label="현재 위치">
+        <ol class="crumbs">
+          <li><a href="../index.html#contents">목차</a></li>
+          <li><a class="crumbs__sec" href="../index.html#research">대학원 연구 경험</a></li>
+        </ol>
+      </nav>
+
+      <header class="head">
+        <h1>Semantic Segmentation</h1>
+        <p class="head__lede">Semantic Segmentation with Multi-scale Dilated Convolution of Dense Structure</p>
+      </header>
+
+      <div class="intro">
+        <dl class="facts">
+          <dt>간단 소개</dt>
+          <dd>
+            <p>모바일 로봇이 <b>카메라 한 대만으로 장애물을 회피하고 목표 지점까지 도달</b>하기 위한 프로젝트의 일환으로 연구 수행</p>
+            <p><b>프로젝트의 두번째 단계</b></p>
+          </dd>
+          <dt>기술 스택</dt>
+          <dd>Pytorch, Python</dd>
+          <dt>담당 기간</dt>
+          <dd>6M</dd>
+          <dt>역할 &amp; 기여도</dt>
+          <dd>
+            <p><b>전 과정 단독 수행 (기여도 100%)</b></p>
+            <ul class="dots">
+              <li>Semantic Segmentation 최신 연구 동향 파악 및 성능 개선 분석</li>
+              <li>4개월 내 기존 연구(Baseline) 가설 검증을 위한 E2E 학습 파이프라인 스크래치 개발</li>
+              <li>기존 연구(Baseline) 대비 제안된 아키텍처와 비교 우위 검증</li>
+            </ul>
+          </dd>
+        </dl>
+      </div>
+
+      <nav class="onpage" aria-label="이 페이지의 구성">
+        <a href="#baseline">데이터와 Baseline</a>
+        <a href="#problem-solution">Problem &amp; Solution</a>
+        <a href="#architecture">제안된 아키텍처 설명</a>
+        <a href="#results">Results</a>
+      </nav>
+
+      <section class="sec" id="baseline" aria-labelledby="baseline-title">
+        <h2 id="baseline-title">데이터와 Baseline</h2>
+        <ul class="dots prose">
+          <li><b>학습 및 테스트 데이터:</b> CityScapes (Outdoor)</li>
+          <li><b>당시 SOTA 모델:</b> DenseASPP (CVPR 2018) (<a href="https://github.com/DeepMotionAIResearch/DenseASPP">https://github.com/DeepMotionAIResearch/DenseASPP</a>)
+            <ul class="sublist rings">
+              <li>모델 아키텍처만 제공 (<b>학습 코드 제공x</b>)</li>
+              <li>논문 간단 설명
+                <dl class="brief">
+                  <dt>연구 배경</dt>
+                  <dd>:: 기존 ASPP 구조는 Receptive Field 크기와 Dilation Rate 확장 제한으로 야외 도로 환경의 큰 객체 인식 성능 저하</dd>
+                  <dt>핵심 제안</dt>
+                  <dd>:: DenseNet (CVPR 17, best paper)의 조밀한 연결 메커니즘을 ASPP에 결합한 DenseASPP 아키텍처 도입</dd>
+                  <dt>연구 성과</dt>
+                  <dd>:: 레이어 간 조밀한 연결을 통해 수많은 조합의 Multi-scale Receptive Field를 확보 → 도로 환경 내 다양한 크기의 객체 세그멘테이션 정확도 향상</dd>
+                </dl>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <figure class="fig fig--zoom fig--scroll w-xl">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="DenseASPP 구조 그림">
+            <a href="../assets/img/seg/denseaspp.webp"><img src="../assets/img/seg/denseaspp.webp" width="2226" height="633" loading="lazy" alt="DenseASPP 구조. 입력 영상의 Feature Map이 확장 비율 3, 6, 12, 18, 24의 3x3 Conv 층을 차례로 지나며, 각 층의 출력이 뒤따르는 모든 층에 조밀하게 연결되어 Prediction을 만든다."></a>
+          </div>
+        </figure>
+      </section>
+
+      <section class="sec" id="problem-solution" aria-labelledby="ps-title">
+        <h2 id="ps-title">Problem &amp; Solution</h2>
+        <div class="ps">
+          <div class="ps__box ps__box--problem">
+            <h3 class="ps__label">현상 분석 및 문제 정의</h3>
+            <ul class="ps__list">
+              <li>
+                <h4>제안된 Global Context</h4>
+                <ul class="colon">
+                  <li>다른 객체 대비 도로 영역의 <b>낮은 세그멘테이션 정확도</b> 및 <b>클래스 연속성</b></li>
+                  <li><b>데이터 특성</b> 상 화면 전반에 존재하는 <b>도로 영역의 완벽한 커버는 힘듦</b></li>
+                </ul>
+              </li>
+              <li>
+                <h4>유효 가중치 개수의 한계 및 구조적 손실</h4>
+                <ul class="colon">
+                  <li>확장 비율 증가 (3, 6, 12, 18, 24)는 조밀하지 못한 특징 맵을 추출</li>
+                  <li>최대 24 비율까지 커질 경우 <b>무수한 0에 의해 특징 지도 내 손실된 화소</b>가 필연적으로 발생</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="ps__box ps__box--solution">
+            <h3 class="ps__label">솔루션</h3>
+            <ul class="ps__list">
+              <li>
+                <h4>아키텍처 수정</h4>
+                <ul class="colon">
+                  <li>학습 최적화 접근법 대신, <b>컨텍스트 추출 영역을 구조적으로 확장</b></li>
+                  <li>조밀한 연결과 다양하고 큰 확장 비율을 가진 <b>3x3 커널 자체의 좁은 가중치 범위</b>는 피처 손실을 메울 수 없음</li>
+                  <li><b>5x5 확장 커널 branch를 병렬로 추가</b>하여 아키텍처 설계</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="pair pair--keep w-m">
+              <figure class="fig">
+                <img src="../assets/img/seg/fmap-baseline.webp" width="585" height="585" loading="lazy" alt="Baseline의 확장 비율 24 특징 맵. 도로 장면의 윤곽이 세밀하게 남아 있다.">
+                <figcaption>Baseline (r=24)<br><b>좁은 특징 추출: 디테일 보존</b></figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="../assets/img/seg/fmap-proposal.webp" width="588" height="585" loading="lazy" alt="제안 방법의 확장 비율 24 특징 맵. 넓은 영역이 부드럽게 이어져 있다.">
+                <figcaption>Proposal (r=24)<br><b>넓은 특징 추출: 스무딩</b></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="architecture" aria-labelledby="arch-title">
+        <h2 id="arch-title">제안된 아키텍처 설명</h2>
+        <figure class="fig fig--zoom fig--scroll">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="제안된 아키텍처 그림">
+            <a href="../assets/img/seg/architecture.webp"><img src="../assets/img/seg/architecture.webp" width="2601" height="1027" loading="lazy" alt="제안된 아키텍처. RGB 영상이 DenseNet121을 거친 뒤 조밀하게 연결된 두 개의 병렬 branch로 들어간다. 각 branch는 확장 비율 3, 6, 12, 18, 24의 층으로 이루어지고, 두 결과를 합쳐 1x1 convolution과 Up-sampling으로 세그멘테이션 영상을 만든다."></a>
+          </div>
+        </figure>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <h3 class="sub">정량 및 정성 평가</h3>
+        <div class="pair">
+          <figure class="fig">
+            <div class="cols-3" aria-hidden="true"><span>RGB</span><span>Baseline</span><span>제안된 방법</span></div>
+            <img src="../assets/img/seg/results-a.webp" width="1872" height="975" loading="lazy" alt="도로 장면 두 개의 비교. 열은 왼쪽부터 RGB 원본, Baseline 결과, 제안된 방법의 결과. 제안된 방법에서 도로 영역이 더 고르게 채워져 있다.">
+          </figure>
+          <figure class="fig">
+            <div class="cols-3" aria-hidden="true"><span>RGB</span><span>Baseline</span><span>제안된 방법</span></div>
+            <img src="../assets/img/seg/results-b.webp" width="1872" height="975" loading="lazy" alt="도로 장면 두 개의 비교. 열은 왼쪽부터 RGB 원본, Baseline 결과, 제안된 방법의 결과. 제안된 방법에서 도로의 빈 곳이 줄어 있다.">
+          </figure>
+        </div>
+        <div class="score-row">
+          <dl class="score">
+            <div><dt>Baseline:</dt> <dd class="num">76.60%</dd></div>
+            <div><dt>Proposal:</dt> <dd class="num best">77.40% (+0.8%p)</dd></div>
+          </dl>
+          <img src="../assets/img/seg/legend.webp" width="2442" height="261" loading="lazy" alt="세그멘테이션 색 범례: Void, Road, Sidewalk, Building, Wall, Fence, Pole, Traffic Light, Traffic Sign, Vegetation, Terrain, Sky, Person, Rider, Car, Truck, Bus, Train, Motorcycle, Bicycle">
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a class="prev" href="monocular-depth-estimation.html"><span>이전</span><b>Monocular Depth Estimation (MDE)</b></a>
+        <a class="next" href="feet-detection.html"><span>다음</span><b>StyleAR: Lightweight Feet Detection</b></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap foot__in">
+      <p>한명규 Han Myungkyu · <a href="mailto:audrbz@naver.com">audrbz@naver.com</a> · <a href="https://github.com/MKHan91">github.com/MKHan91</a></p>
+      <p><a href="#main">맨 위로</a></p>
+    </div>
+  </footer>
+</body>
+</html>

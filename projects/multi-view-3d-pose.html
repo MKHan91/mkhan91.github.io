@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-view 3D Pose Estimation | 한명규 Han Myungkyu</title>
+  <meta name="description" content="다중 시점 영상 기반 3차원 자세 추정을 활용한 축구 드리블 자세 분석 솔루션. 4대 카메라, 멀티 프로세스, TensorRT로 2D Pose Estimation을 438초에서 154초로 줄였다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Multi-view 3D Pose Estimation | 한명규">
+  <meta property="og:url" content="https://mkhan91.github.io/projects/multi-view-3d-pose.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdfbf5'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%235e17eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-section="work">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="mast">
+    <div class="wrap mast__in">
+      <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
+      <nav class="mast__nav" aria-label="주요 메뉴">
+        <a href="../index.html#contents">목차</a>
+        <a href="../index.html#research">대학원 연구</a>
+        <a href="../index.html#career" aria-current="true">회사 경력</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <nav aria-label="현재 위치">
+        <ol class="crumbs">
+          <li><a href="../index.html#contents">목차</a></li>
+          <li><a href="../index.html#career">회사 경력</a></li>
+          <li><a class="crumbs__sec" href="../index.html#career">DEEPIXEL</a></li>
+        </ol>
+      </nav>
+
+      <header class="head">
+        <div class="head__row">
+          <h1>Multi-view 3D Pose Estimation</h1>
+          <p class="head__meta"><b>고객사:</b> 스포츠 테크 스타트업 갤로핑<br><a href="https://galloping.co.kr/8round/">https://galloping.co.kr/8round/</a></p>
+        </div>
+        <p class="head__lede">다중 시점 영상 기반 3차원 자세 추정을 활용한 <span class="hl-red">축구 드리블 자세 분석</span> 솔루션</p>
+      </header>
+
+      <div class="intro">
+        <dl class="facts">
+          <dt>간단 소개</dt>
+          <dd><b>관절의 각도·거리·높이 변수를 분석</b>하여 드리블 자세의 숙련도를 정량적으로 평가 후 피드백 제공</dd>
+          <dt>기술 스택</dt>
+          <dd>Pytorch, Python, Docker, TensorRT</dd>
+          <dt>담당 기간</dt>
+          <dd><span class="num">2023.11 – 2024.04</span> (6M) | 3인 팀 프로젝트</dd>
+          <dt>역할</dt>
+          <dd>실무자로서 영상 데이터 분석에서 정량적 평가 알고리즘 구현 및 배포</dd>
+          <dt>기여도</dt>
+          <dd>
+            <p>카메라 캘리브레이션 (50%)</p>
+            <p>알고리즘 구현 (100%)</p>
+            <p>PyInstaller 실행파일 번들링 및 배포 (100%)</p>
+          </dd>
+        </dl>
+      </div>
+
+      <nav class="onpage" aria-label="이 페이지의 구성">
+        <a href="#problem-solution">Problem &amp; Solution</a>
+        <a href="#results">Results</a>
+      </nav>
+
+      <section class="sec" id="problem-solution" aria-labelledby="ps-title">
+        <h2 id="ps-title">Problem &amp; Solution</h2>
+        <div class="ps">
+          <div class="ps__box ps__box--problem">
+            <h3 class="ps__label">현상 분석 및 문제 정의</h3>
+            <ul class="ps__list">
+              <li>
+                <p>Player는 계속해서 움직이기 때문에 <b>(Self-) occlusion</b> 상황.</p>
+                <p><b>실제 관절의 각도와 위치를 고려</b>하여 드리블 자세를 평가해야 하기 때문에 <b>2D Pose Estimation 사용의 어려움이 있음</b></p>
+              </li>
+              <li>2D Pose Estimation에서 3D Pose Estimation까지 수행해야 하기 때문에 <b>효율적인 연산 (Low Latency)이 중요함</b></li>
+              <li><b>4대의 카메라로 DLT(Direct Linear Transformation)</b>를 수행할 경우, 카메라 한 대에서라도 오차가 클 경우 <b>3D Pose Estimation 오차가 큼</b></li>
+              <li><b>드리블 트랙에서 벗어날 경우 (예외 상황)</b>, 정량적 자세의 피드백 제공의 어려움 존재함</li>
+            </ul>
+          </div>
+          <div class="ps__box ps__box--solution">
+            <h3 class="ps__label">솔루션</h3>
+            <ul class="ps__list">
+              <li>사각지대를 없애고 실제 real world 상황에서 각도와 위치를 고려해야 함으로 <b>4대의 카메라를 활용한 3D Pose Estimation 수행</b></li>
+              <li>
+                <p>4대 카메라의 2D Pose Estimation 수행을 한 번에 수행하기 위해 <b>멀티 프로세스 활용</b>과 <b>추론 최적화를 위해 TensorRT</b> 활용</p>
+                <p><b>DLT (Direct Linear Transformation)</b>을 통해 반복 연산 없이 한 번에 3차원 자세를 추정하도록 설계</p>
+              </li>
+              <li><b>Stereo 간</b> 3D Pose Estimation 수행 및 <b>4개의 pose 결과들의 선별과 융합을 통해</b> 정확한 포즈 추정 수행</li>
+              <li><b>3D 지면 좌표 추정</b>을 통해 유효 추적 영역 (<b>RoI</b>) 설정 및 공 이탈 (<b>Out-of-bounds</b>)를 선별적으로 예외 처리</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div class="pair pair--results">
+          <div>
+            <h3 class="sub">정량적 평가</h3>
+            <p class="num">동영상 시간: 1분 / 1 player × 4 = <b>4분</b></p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="처리 시간 표">
+              <table class="t-lines">
+                <thead>
+                  <tr><td></td><th scope="col">Single Process</th><th scope="col">Multi-Process</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">2D Pose Estimation</th><td>~438초</td><td>~154초</td></tr>
+                  <tr><th scope="row">3D Pose Estimation</th><td colspan="2">10초</td></tr>
+                  <tr><th scope="row">자세 숙련도 정량적 분석</th><td colspan="2">0.3초</td></tr>
+                  <tr><th scope="row">전체 Latency</th><td colspan="2">~164초 <b>(2.7분)</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 class="sub">정성적 평가</h3>
+            <figure class="fig fig--zoom">
+              <a href="../assets/img/pose/results.webp"><img src="../assets/img/pose/results.webp" width="2226" height="1485" loading="lazy" alt="실내 연습장에서 네 대의 카메라가 찍은 드리블 장면. 선수가 초록 상자로 검출되어 있고, 오른쪽에는 추정한 3차원 관절 뼈대 그래프가 있다."></a>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a class="prev" href="feet-detection.html"><span>이전</span><b>StyleAR: Lightweight Feet Detection</b></a>
+        <a class="next" href="portrait-segmentation.html"><span>다음</span><b>Ultra-lightweight Portrait Binary Segmentation</b></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap foot__in">
+      <p>한명규 Han Myungkyu · <a href="mailto:audrbz@naver.com">audrbz@naver.com</a> · <a href="https://github.com/MKHan91">github.com/MKHan91</a></p>
+      <p><a href="#main">맨 위로</a></p>
+    </div>
+  </footer>
+</body>
+</html>

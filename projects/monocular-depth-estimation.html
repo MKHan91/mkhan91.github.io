@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monocular Depth Estimation (MDE) | 한명규 Han Myungkyu</title>
+  <meta name="description" content="From Big to Small: Multi-Scale Local Planar Guidance for Monocular Depth Estimation. KITTI 공식 뎁스 예측 벤치마크 리더보드 세계 1위(2019.03 ~ 2019.09)를 기록한 단안 깊이 추정 연구.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Monocular Depth Estimation (MDE) | 한명규">
+  <meta property="og:url" content="https://mkhan91.github.io/projects/monocular-depth-estimation.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdfbf5'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%235e17eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-section="research">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="mast">
+    <div class="wrap mast__in">
+      <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
+      <nav class="mast__nav" aria-label="주요 메뉴">
+        <a href="../index.html#contents">목차</a>
+        <a href="../index.html#research" aria-current="true">대학원 연구</a>
+        <a href="../index.html#career">회사 경력</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <nav aria-label="현재 위치">
+        <ol class="crumbs">
+          <li><a href="../index.html#contents">목차</a></li>
+          <li><a class="crumbs__sec" href="../index.html#research">대학원 연구 경험</a></li>
+        </ol>
+      </nav>
+
+      <header class="head">
+        <h1>Monocular Depth Estimation (MDE)</h1>
+        <p class="head__lede">From Big to Small: Multi-Scale Local Planar Guidance for Monocular Depth Estimation</p>
+        <p class="head__link"><a href="https://github.com/cleinc/bts">https://github.com/cleinc/bts</a></p>
+      </header>
+
+      <div class="intro intro--fig">
+        <dl class="facts">
+          <dt>간단 소개</dt>
+          <dd>
+            <p>모바일 로봇이 <b>카메라 한 대만으로 장애물을 회피하고 목표 지점까지 도달</b>하기 위한 프로젝트의 일환으로 연구 수행</p>
+            <p>KITTI 공식 뎁스 예측 벤치마크 리더보드 <b>세계 1위</b> 달성 <b class="num">(2019.03 ~ 2019.09)</b></p>
+          </dd>
+          <dt>기술 스택</dt>
+          <dd>Tensorflow, Python</dd>
+          <dt>담당 기간</dt>
+          <dd>1Y 6M (w/멘토 박사님)</dd>
+          <dt>역할 &amp; 기여도</dt>
+          <dd>
+            <p>프로젝트 방법론으로 MDE 제안 및 Related Work 조사</p>
+            <p class="hl-red">Python 기반 ASPP 아키텍처 설계, Surface Normal 모듈 구현 및 실험 수행 (<a href="#surface-normal">아래에서 설명</a>)</p>
+          </dd>
+        </dl>
+        <figure class="fig fig--zoom">
+          <a href="../assets/img/mde/leaderboard.webp"><img src="../assets/img/mde/leaderboard.webp" width="1872" height="636" alt="KITTI 뎁스 예측 벤치마크 리더보드 화면. 1위 BTS 행이 빨간 테두리로 표시되어 있고 SILog 11.67, sqErrorRel 2.21, absErrorRel 9.04, iRMSE 12.23을 기록했다."></a>
+          <figcaption>KITTI 뎁스 예측 벤치마크 리더보드. 1위가 BTS</figcaption>
+        </figure>
+      </div>
+
+      <nav class="onpage" aria-label="이 페이지의 구성">
+        <a href="#surface-normal">Surface Normal Estimation</a>
+        <a href="#data">학습 및 테스트 데이터</a>
+        <a href="#architecture">제안된 아키텍처 설명</a>
+        <a href="#problem-solution">Problem &amp; Solution</a>
+        <a href="#results">Results</a>
+      </nav>
+
+      <section class="sec" id="surface-normal" aria-labelledby="sn-title">
+        <h2 id="sn-title">Surface Normal Estimation</h2>
+        <div class="pair">
+          <div>
+            <ul class="dots dots--accent">
+              <li><b>목표:</b> 표면의 법선 벡터를 추정하여 3차원 상에서 거리(Depth)를 추정하는 것</li>
+            </ul>
+            <figure class="fig fig--left">
+              <img src="../assets/img/mde/sne-example.webp" width="1266" height="768" loading="lazy" alt="도로 사진의 빨간 자동차에서 1픽셀을 추출한 예. 2D에서는 빨간 평면 조각이고, 3D에서는 표면마다 법선 벡터 화살표가 서 있는 곡면이다.">
+            </figure>
+            <ul class="dots dots--accent">
+              <li><b>Idea:</b><br>법선 벡터를 추정 → 평면의 방정식 추정 → 카메라로부터 3차원 거리 추정 가능</li>
+              <li><b>한계점:</b>
+                <ul class="dots sublist">
+                  <li>3D 곡률을 고려하지 못하여 정성적 성능의 한계가 있었음</li>
+                  <li>하이퍼 파라미터에 민감함 → 0/0 상황 발생 (평면의 방정식의 분모)</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <figure class="fig">
+              <img src="../assets/img/mde/sne-geometry.webp" width="1638" height="1080" loading="lazy" alt="카메라 좌표계와 이미지 평면의 기하 도식. 3차원 점 P=(X,Y,Z)가 광축과 주점(principal point)을 가진 이미지 평면의 (u,v)에 투영되고, 월드 좌표계와는 [R|t]로 연결된다.">
+            </figure>
+            <ul class="dots dots--accent">
+              <li>Image Plane 좌표 (Homogeneous), Intrinsic Matrix (K) → 3D Ray</li>
+            </ul>
+            <figure class="fig fig--left">
+              <img src="../assets/img/mde/sne-formulas.webp" width="2052" height="690" loading="lazy" alt="수식 세 개. x = (u − cx) / fx, y = (v − cy) / fy. d_pixel = √(x² + y² + 1): 점과 평면 사이의 거리 추정 → 법선 벡터 추정 가능. d_real = |Ax + By + Cz + D| / √(A² + B² + C²): 평면의 계수를 딥러닝 모델로 구하자.">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="data" aria-labelledby="data-title">
+        <h2 id="data-title">학습 및 테스트 데이터</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>학습 데이터</h3>
+            <p><b>KITTI :</b> <span class="num">23,488장</span></p>
+            <img src="../assets/img/mde/data-kitti.webp" width="1494" height="450" loading="lazy" alt="KITTI 데이터 예시. 자전거와 자동차가 다니는 주택가 도로 사진 네 장">
+            <p><b>NYU Depth V2 :</b> <span class="num">24,231장</span></p>
+            <img src="../assets/img/mde/data-nyu.webp" width="714" height="540" loading="lazy" class="w-s" alt="NYU Depth V2 데이터 예시. 거실, 복도, 욕실, 식당을 찍은 실내 사진 네 장">
+          </div>
+          <div class="card">
+            <h3>테스트 데이터</h3>
+            <p><b>Evaluation</b><br><b>KITTI :</b> <span class="num">697 장</span><br><b>NYU Depth V2 :</b> <span class="num">654 장</span></p>
+            <p><b>Test</b><br><b>공식 KITTI Depth Prediction Benchmark</b> 수행</p>
+            <img src="../assets/img/mde/benchmark-page.webp" width="1395" height="729" loading="lazy" alt="KITTI Depth Prediction Evaluation 공식 페이지 화면. 색으로 표현한 깊이 지도 예시와 데이터 설명이 있다.">
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="architecture" aria-labelledby="arch-title">
+        <h2 id="arch-title">제안된 아키텍처 설명</h2>
+        <div class="pair">
+          <div>
+            <figure class="fig fig--zoom">
+              <a href="../assets/img/mde/architecture.webp"><img src="../assets/img/mde/architecture.webp" width="2172" height="1254" loading="lazy" alt="전체 네트워크 구조. 입력 영상이 Dense Feature Extractor와 ASPP를 거친 뒤, 디코더의 각 단계에서 Local Planar Guidance 층(lpg8x8, lpg4x4, lpg2x2)과 1x1 Reduction이 서로 다른 스케일의 깊이 지도를 만들고, 이들을 합쳐 최종 깊이를 예측한다."></a>
+            </figure>
+            <h3 class="sub">Novelty</h3>
+            <ul class="dots">
+              <li><b>LPG (Local Planar Guidance) 모듈</b><br><b>명시적 (explicit)</b>으로 모델에게 <b>기하학적 가이드</b>를 제시하도록 모델링</li>
+              <li><b>단계 별 다중 스케일 뎁스 예측</b>
+                <ul class="sublist">
+                  <li>:: Depth 추론 시 <b>Coarse와 Fine 예측</b>으로 나눔</li>
+                  <li>:: Coarse 단계는 전체적인 Scene의 형태를 학습</li>
+                  <li>:: Fine 단계에서 세밀한 부분을 학습하도록 설계</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <figure class="fig">
+              <img src="../assets/img/mde/lpg-layer.webp" width="1278" height="1038" loading="lazy" class="w-m" alt="LPG 층 내부 구조. H/k 크기 입력이 1x1 reduction을 지나 1·2번째 채널은 Equation 2, 3번째 채널은 Sigmoid로 들어가고, 두 결과를 곱해 얻은 n1~n4가 Equation 1을 거쳐 H 크기로 출력된다.">
+            </figure>
+            <h3 class="sub">LPG Layer</h3>
+            <ul class="dots">
+              <li>Input: Feature map</li>
+              <li>Output: 평면의 계수 (<var>n</var><sub>1</sub>, <var>n</var><sub>2</sub>, <var>n</var><sub>3</sub>, <var>n</var><sub>4</sub>) 를 이용한 depth
+                <ul class="sublist">
+                  <li><b>1단계:</b> 평면의 기울기와 거리 정보 추출
+                    <ul class="dots sublist">
+                      <li>1st, 2nd channel: 평면의 3D 방향 결정 (<var>θ</var>, <var>φ</var>)</li>
+                      <li>3rd channel: 카메라 원점 ~ 수직 거리</li>
+                    </ul>
+                  </li>
+                  <li><b>2단계:</b> Ray - Plane Intersection</li>
+                  <li><b>3단계:</b> Upconv를 통한 Full Resolution depth</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="problem-solution" aria-labelledby="ps-title">
+        <h2 id="ps-title">Problem &amp; Solution</h2>
+        <div class="ps">
+          <div class="ps__box ps__box--problem">
+            <h3 class="ps__label">현상 분석 및 문제 정의</h3>
+            <ul class="ps__list">
+              <li>
+                <h4>ill-posed 문제</h4>
+                <p>하나의 2D 장면으로 투영될 수 있는 3D 장면은 무수히 많기 때문에 정확한 깊이를 추정하긴 어렵다.</p>
+              </li>
+              <li>
+                <h4>기존 implicit 방법의 한계</h4>
+                <p><b>반복된 down-sampling과 up-sampling</b>은 <b>feature map의 정밀도를 낮춰</b> 뎁스 추정과 같은 조밀한 예측(dense prediction)에는 성능 한계가 있음</p>
+              </li>
+              <li>
+                <h4>Explicit 방법의 필요성</h4>
+                <p><b>명시적 (explicit) 기하학적 가이드</b>가 있으면 내부 특징과 최종 출력(뎁스 맵) 사이의 기하학적 관계를 설명해줘 세밀한 정보를 통한 정확한 추정이 가능</p>
+              </li>
+            </ul>
+          </div>
+          <div class="ps__box ps__box--solution">
+            <h3 class="ps__label">솔루션</h3>
+            <ul class="ps__list">
+              <li>
+                <h4>국소 평면 가정 (Local Planar Assumption)</h4>
+                <p>각 픽셀 위치에서 하나의 국소 평면이 존재하여 그 평면으로부터 거리를 추정할 수 있다면 기하학적 관계를 설명하여 세밀한 뎁스 추정이 가능하다는 가정</p>
+              </li>
+              <li>
+                <h4>Surface Normal Estimation</h4>
+                <p>각 평면의 거리 추정은 레이-평면 교차 (Ray-Plane Intersection)를 통해 구할 수 있기 때문에 평면의 방정식을 구하도록 설계</p>
+                <p>평면의 방정식은 평면의 법선 벡터 (Surface Normal)를 추정하면 구할 수 있기 때문에 평면의 방정식 계수 (4개)를 추정하도록 설계 (<var>n</var><sub>1</sub>, <var>n</var><sub>2</sub>, <var>n</var><sub>3</sub>, <var>n</var><sub>4</sub>)</p>
+              </li>
+              <li>
+                <h4>비선형 결합</h4>
+                <p>Surface Normal 추정을 통한 각 평면의 거리 정보와 비선형 레이어를 결합함으로서 평면 가정의 오류(실제는 곡면)를 보정하도록 설계</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="정량적 평가 표">
+          <table class="t-navy">
+            <caption>정량적 평가: 숫자가 낮을 수록 좋은 성능</caption>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">SILog</th><th scope="col">sqErrorRel (%)</th><th scope="col">absErrorRel (%)</th><th scope="col">iRMSE (1/km)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ICCV 2019 (Yin et al.)</th><td>12.65</td><td>2.46</td><td>10.15</td><td>13.02</td></tr>
+              <tr><th scope="row">CVPR 2019 (Diaz et al.)</th><td>12.39</td><td>2.49</td><td>10.10</td><td>13.48</td></tr>
+              <tr><th scope="row">CVPR 2018 (Fu et al.)</th><td>11.77</td><td>2.23</td><td class="best">8.78</td><td>12.98</td></tr>
+              <tr class="ours"><th scope="row">Ours</th><td class="best">11.67</td><td class="best">2.21</td><td>9.04</td><td class="best">12.23</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <dl class="metrics">
+          <div><dt>SILog:</dt> <dd>Scale-Invariant logarithmic error</dd></div>
+          <div><dt>sqErrorRel:</dt> <dd>Relative squared Error</dd></div>
+          <div><dt>absErrorRel:</dt> <dd>Relative absolute Error</dd></div>
+          <div><dt>iRMSE:</dt> <dd>Root Mean Squared Error of the inverse Depth</dd></div>
+        </dl>
+
+        <h3 class="sub">정성적 평가</h3>
+        <figure class="fig fig--zoom w-l">
+          <a href="https://www.youtube.com/watch?v=2fPdZYzx9Cg"><img src="../assets/img/mde/video-still.webp" width="2601" height="1460" loading="lazy" alt="BTS 데모 영상의 한 장면. 위쪽에 전체 깊이 지도가, 아래쪽에 lpg8x8, lpg4x4, lpg2x2 각 층의 깊이 지도가 나란히 보인다."></a>
+          <figcaption><a href="https://www.youtube.com/watch?v=2fPdZYzx9Cg">YouTube에서 데모 영상 보기</a></figcaption>
+        </figure>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a class="prev" href="../index.html#contents"><span>이전</span><b>목차</b></a>
+        <a class="next" href="semantic-segmentation.html"><span>다음</span><b>Semantic Segmentation</b></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap foot__in">
+      <p>한명규 Han Myungkyu · <a href="mailto:audrbz@naver.com">audrbz@naver.com</a> · <a href="https://github.com/MKHan91">github.com/MKHan91</a></p>
+      <p><a href="#main">맨 위로</a></p>
+    </div>
+  </footer>
+</body>
+</html>

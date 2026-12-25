@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StyleAR: Lightweight Feet Detection | 한명규 Han Myungkyu</title>
+  <meta name="description" content="실시간 신발 가상 착용 솔루션을 위한 경량화 된 사람의 발(Feet) 탐지 모델. 모바일 CPU에서 동작하는 on-device AI 알고리즘의 데이터, 학습 파이프라인, 문제 정의와 해결.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="StyleAR: Lightweight Feet Detection | 한명규">
+  <meta property="og:url" content="https://mkhan91.github.io/projects/feet-detection.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdfbf5'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%235e17eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-section="work">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="mast">
+    <div class="wrap mast__in">
+      <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
+      <nav class="mast__nav" aria-label="주요 메뉴">
+        <a href="../index.html#contents">목차</a>
+        <a href="../index.html#research">대학원 연구</a>
+        <a href="../index.html#career" aria-current="true">회사 경력</a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <nav aria-label="현재 위치">
+        <ol class="crumbs">
+          <li><a href="../index.html#contents">목차</a></li>
+          <li><a href="../index.html#career">회사 경력</a></li>
+          <li><a class="crumbs__sec" href="../index.html#career">DEEPIXEL</a></li>
+        </ol>
+      </nav>
+
+      <header class="head">
+        <h1>StyleAR: Lightweight Feet Detection</h1>
+        <p class="head__lede"><span class="hl-red">실시간 신발 가상 착용 솔루션</span> 제공을 위한 경량화 된 사람의 발(Feet) 탐지 모델</p>
+      </header>
+
+      <div class="intro">
+        <dl class="facts">
+          <dt>간단 소개</dt>
+          <dd><b>모바일 CPU 환경</b>에서 동작하는 on-device AI 기반 <b>실시간 발(Feet) 탐지 알고리즘</b> 개발</dd>
+          <dt>기술 스택</dt>
+          <dd>Tensorflow, Python, C++, Docker</dd>
+          <dt>담당 기간</dt>
+          <dd><span class="num">2022.06 – 2023.12</span> (1.6M, <b>고객사 사정으로 인한 일시 중단</b>) | 3인 팀 프로젝트</dd>
+          <dt>역할</dt>
+          <dd>End-to-End로 데이터 수집 및 정제 부터 CNN 아키텍처 및 학습 파이프라인 구축까지</dd>
+          <dt>기여도</dt>
+          <dd>
+            <p>C++ 추론 최적화 (10%)</p>
+            <p>데이터 수집 (50%) 및 정제 (50%)</p>
+            <p>CNN 아키텍처 및 학습 파이프라인 구축 (100%)</p>
+          </dd>
+        </dl>
+      </div>
+
+      <nav class="onpage" aria-label="이 페이지의 구성">
+        <a href="#data">학습 및 테스트 데이터 구성</a>
+        <a href="#pipeline">학습 파이프라인</a>
+        <a href="#architecture">핵심 아키텍처</a>
+        <a href="#problem-solution">Problem &amp; Solution</a>
+        <a href="#results">Results</a>
+      </nav>
+
+      <section class="sec" id="data" aria-labelledby="data-title">
+        <h2 id="data-title">학습 및 테스트 데이터 구성</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>학습 데이터</h3>
+            <p><b>개수:</b> 대략 3만3천장</p>
+            <p><b>카테고리 구성:</b> 오른발, 왼발 및 양발로 구성된 다양한 상태와 포즈</p>
+            <p><b>수집 방법:</b> 직접 촬영 및 외주</p>
+            <div class="shots shots--strip" role="group" aria-label="학습 데이터 예시">
+              <img src="../assets/img/feet/train-1.webp" width="191" height="278" loading="lazy" alt="흰 운동화를 신은 양발을 위에서 찍은 사진">
+              <img src="../assets/img/feet/train-2.webp" width="189" height="280" loading="lazy" alt="줄무늬 슬리퍼를 신은 양발 사진">
+              <img src="../assets/img/feet/train-3.webp" width="191" height="278" loading="lazy" alt="검은 운동화를 신고 다리를 꼰 사진">
+              <img src="../assets/img/feet/train-4.webp" width="191" height="276" loading="lazy" alt="흰 운동화를 신은 한쪽 발 사진">
+              <img src="../assets/img/feet/train-5.webp" width="207" height="276" loading="lazy" alt="의자에 앉아 운동화를 신은 양발을 모은 사진">
+              <img src="../assets/img/feet/train-6.webp" width="156" height="276" loading="lazy" alt="샌들을 신은 한쪽 발 사진">
+              <img src="../assets/img/feet/train-7.webp" width="153" height="276" loading="lazy" alt="신발 밑창이 보이도록 발을 든 사진">
+              <span class="more" aria-hidden="true">···</span>
+            </div>
+            <div class="gt">
+              <div>
+                <p><b>GT 구성</b></p>
+                <ul class="dots">
+                  <li>발의 6가지 Keypoint와 발</li>
+                  <li>다리의 segmentation mask</li>
+                </ul>
+              </div>
+              <div class="shots">
+                <img src="../assets/img/feet/gt-photo.webp" width="282" height="375" loading="lazy" alt="운동화 위에 1번부터 6번까지 키포인트가 빨간 점으로 표시된 사진">
+                <img src="../assets/img/feet/gt-mask.webp" width="282" height="375" loading="lazy" alt="같은 사진의 세그멘테이션 마스크. 다리와 발이 회색 단계로 구분되어 있다.">
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>테스트 데이터</h3>
+            <p><b>Edge 및 Corner case 비디오 데이터</b></p>
+            <p class="note">* 비디오 영상 중 sample image 추출</p>
+            <div class="shots shots--3">
+              <figure>
+                <img src="../assets/img/feet/test-edge1.webp" width="429" height="240" loading="lazy" alt="나무 바닥 위에서 발을 좌우로 비튼 장면">
+                <figcaption>Edge case 1</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/img/feet/test-corner1.webp" width="432" height="240" loading="lazy" alt="한쪽 발을 반대 방향으로 돌려 다른 발이 가려진 장면">
+                <figcaption>Corner case 1</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/img/feet/test-corner2.webp" width="429" height="240" loading="lazy" alt="발을 트위스트해서 한쪽 발이 가려진 장면">
+                <figcaption>Corner case 2</figcaption>
+              </figure>
+            </div>
+            <dl class="defs">
+              <div><dt>Edge Case 1:</dt> <dd>발을 좌/우로 비튼 경우</dd></div>
+              <div><dt>Edge Case 2:</dt> <dd>3인칭 시점에서 self-occlusion (발이 발에 의해 가려지는 경우)</dd></div>
+              <div><dt>Corner Case 1:</dt> <dd>특정 방향의 발을 반대 방향으로 회전 하면서 반대 방향의 발이 사라지는 경우</dd></div>
+              <div><dt>Corner Case 2:</dt> <dd>발을 트위스트 하면서 한 쪽발이 가려진 경우</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="pipeline" aria-labelledby="pipeline-title">
+        <h2 id="pipeline-title">학습 파이프라인</h2>
+        <figure class="fig fig--zoom fig--scroll">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="학습 파이프라인 그림">
+            <a href="../assets/img/feet/pipeline.webp"><img src="../assets/img/feet/pipeline.webp" width="2601" height="1233" loading="lazy" alt="학습 파이프라인. 80×128×3 입력이 Data Augmentation을 거쳐 Stage 1과 Stage 2로 나뉘어 들어간다. Stage 1은 2-Point Keypoints와 Segmentation Mask를, Stage 2는 6-Point Keypoints와 Segmentation Mask를 출력한다."></a>
+          </div>
+          <details>
+            <summary>그림 속 설명을 글로 보기</summary>
+            <dl>
+              <div>
+                <dt>Data Augmentation</dt>
+                <dd>
+                  <ul class="dots">
+                    <li>Background Replacement: 다양한 배경에 강건하기 위해 사용</li>
+                    <li>Keypoint-Centered Random Translation: 객체 이탈로 인한 학습 불안정성 해소</li>
+                    <li>Batch Augmentation: 추론 시 프레임 간 일관성을 위해 사용, 제한된 Model Capacity를 보완하기 위해 다양성 제공</li>
+                    <li>Affine Matrix (Zoom, Rotation, Shear)</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Stage 1</dt>
+                <dd>발의 위치와 발의 방향을 추정하기 위한 키포인트 예측 → 2-Point Keypoints, Segmentation Mask</dd>
+              </div>
+              <div>
+                <dt>Stage 2</dt>
+                <dd>6-DoF Pose Estimation을 위한 키포인트 예측 → 6-Point Keypoints, Segmentation Mask</dd>
+              </div>
+              <div>
+                <dt>ShuffleNet V2 기반의 자체 경량화된 아키텍처</dt>
+                <dd>
+                  <ul class="dots">
+                    <li>독립적인 학습: 두 모델이 논리적으로 하나의 시스템을 구성. 학습 관점에서는 서로 종속성이 없이 완전히 분리되어 최적화</li>
+                    <li>최적화 전략: Focal Loss / Adam, CosineDecayRestart</li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </details>
+        </figure>
+      </section>
+
+      <section class="sec" id="architecture" aria-labelledby="arch-title">
+        <h2 id="arch-title">Stage1, Stage2 핵심 아키텍처 상세 설명</h2>
+        <figure class="fig fig--zoom fig--scroll">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="핵심 아키텍처 그림">
+            <a href="../assets/img/feet/architecture.webp"><img src="../assets/img/feet/architecture.webp" width="2601" height="1233" loading="lazy" alt="핵심 아키텍처. 입력이 Depthwise Stem을 지나 Encoder로 들어간다. Encoder는 Inverted Block, DownSampling Block, Inverted Block, DownSampling Block, Inverted Block 3회 순서이고, 이어서 Decoder가 Point Keypoints와 Segmentation Mask를 출력한다. Inverted Block은 Channel Split, Customized Inverted Bottleneck, 결합, Channel Shuffle, SE(Option)로 이루어진다. DownSampling Block은 Channel Reduction DownSampling module과 Customized Inverted Bottleneck을 결합한 뒤 Channel Shuffle, SE(Option)를 거친다."></a>
+          </div>
+        </figure>
+      </section>
+
+      <section class="sec" id="problem-solution" aria-labelledby="ps-title">
+        <h2 id="ps-title">Problem &amp; Solution</h2>
+
+        <div class="ps">
+          <div class="ps__box ps__box--problem">
+            <h3 class="ps__label">현상 분석 및 문제 정의</h3>
+            <h4>두 발이 겹쳐져 있을 때 (Self-Occlusion)</h4>
+            <p class="note"><span class="c-right">* 오른발</span>: 파란색, <span class="c-left">왼발</span>: 빨간색</p>
+            <div class="case">
+              <dl>
+                <div><dt>현상:</dt> <dd>키포인트 위치 불안정 (흔들림)</dd></div>
+                <div><dt>문제 정의:</dt> <dd>예측 시 히트맵이 뭉툭해지면서 (불확실성이 높아짐) 미세한 변화에도 최대 확률을 가진 픽셀 위치가 흔들림</dd></div>
+              </dl>
+              <figure class="fig">
+                <img src="../assets/img/feet/ps1-jitter.webp" width="369" height="657" loading="lazy" alt="풀밭 위 발 사진. 한쪽 발의 파란 키포인트와 테두리가 여러 겹으로 겹쳐 보인다.">
+                <figcaption>키포인트 흔들림 현상</figcaption>
+              </figure>
+            </div>
+            <div class="case">
+              <dl>
+                <div><dt>현상:</dt> <dd>왼발/오른발을 구별이 어려움</dd></div>
+                <div><dt>문제 정의:</dt> <dd>Receptive field 안에 양발이 들어감. 히트맵 피크가 하나로 병합되어, 좌우 확률 모호성 발생</dd></div>
+              </dl>
+              <figure class="fig">
+                <img src="../assets/img/feet/ps1-ambiguity.webp" width="372" height="657" loading="lazy" alt="같은 장면에서 한쪽 발에 빨간 테두리가 여러 겹으로 겹쳐 보인다.">
+                <figcaption>오른발/왼발 구분의 어려움</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="ps__box ps__box--solution">
+            <h3 class="ps__label">솔루션</h3>
+            <h4>데이터 관점의 접근</h4>
+            <ul class="dots dots--accent">
+              <li>Receptive field 안에 양발이 들어간 경우가 없으니 데이터 합성을 이용해 두 발이 겹쳐진 상황을 만들어 학습 데이터로 사용</li>
+              <li>복잡한 배경도 추가하여 다양한 경우의 합성 발 이미지를 만듦</li>
+            </ul>
+            <div class="shots shots--tall" role="group" aria-label="합성한 학습 이미지 예시">
+              <img src="../assets/img/feet/ps1-synth-1.webp" width="378" height="672" loading="lazy" alt="맨발 두 개가 겹쳐지도록 합성한 사진">
+              <img src="../assets/img/feet/ps1-synth-2.webp" width="378" height="672" loading="lazy" alt="맨발 두 개가 맞닿도록 합성한 사진">
+              <img src="../assets/img/feet/ps1-synth-3.webp" width="378" height="672" loading="lazy" alt="복잡한 자갈 무늬 배경에 샌들 신은 양발을 합성한 사진">
+              <span class="more" aria-hidden="true">···</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ps">
+          <div class="ps__box ps__box--problem">
+            <h3 class="ps__label">현상 분석 및 문제 정의</h3>
+            <h4>데이터 증강 시 객체가 이미지 영역을 이탈하는 경우</h4>
+            <dl class="case-list">
+              <div><dt>현상:</dt> <dd>일반적인 Affine 변환 시 랜덤으로 발 객체가 이미지 영역을 벗어나 히트맵 GT가 잘리고, 가우시안 분포의 Tail 부분만 보임</dd></div>
+              <div><dt>문제 정의:</dt> <dd>모델이 배경 노이즈를 보고 발이라고 착각하는 False Positive가 발생</dd></div>
+            </dl>
+            <div class="shots shots--tall">
+              <figure>
+                <img src="../assets/img/feet/ps2-out-image.webp" width="405" height="723" loading="lazy" alt="증강 뒤 발이 화면 왼쪽 위로 벗어난 사진">
+                <figcaption>증강 후 벗어난 발 이미지</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/img/feet/ps2-out-heatmap.webp" width="489" height="723" loading="lazy" alt="검은 히트맵. 왼쪽 가장자리에 걸친 키포인트 하나가 빨간 원으로 표시되어 있다.">
+                <figcaption>증강 후 벗어난 히트맵</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="ps__box ps__box--solution">
+            <h3 class="ps__label">솔루션</h3>
+            <h4>데이터 관점의 접근</h4>
+            <ul class="dots dots--accent">
+              <li>Keypoint-centered Random Translation
+                <ol class="steps">
+                  <li>발 좌표들을 이용하여 평균 중심점을 구함</li>
+                  <li>화면 내부의 특정 구역 (중앙 30 ~ 70% 범위) 안으로 발의 중심을 이동</li>
+                  <li>키포인트 좌표에 먼저 행렬 연산을 수행하여 단 하나의 포인트라도 화면을 벗어나는지 검사 후, 이탈이 없을 때 까지 재시도</li>
+                </ol>
+              </li>
+            </ul>
+            <div class="flow shots--tall shots">
+              <figure>
+                <img src="../assets/img/feet/ps2-original.webp" width="342" height="609" loading="lazy" alt="샌들을 신은 발이 화면 위쪽에 있는 원본 사진">
+                <figcaption>원본 이미지</figcaption>
+              </figure>
+              <svg class="arrow" viewBox="0 0 64 12" aria-hidden="true"><path d="M0 6h58M52 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <figure>
+                <img src="../assets/img/feet/ps2-augmented.webp" width="342" height="609" loading="lazy" alt="증강 뒤에도 발 전체가 화면 안에 있는 사진">
+                <figcaption>증강 후 안정적인 이미지</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <h3 class="sub">정성적 평가</h3>
+        <p class="note"><span class="c-right">* 오른발</span>: 파란색, <span class="c-left">왼발</span>: 빨간색</p>
+        <div class="results-3">
+          <figure class="fig">
+            <img src="../assets/img/feet/result-general.webp" width="1140" height="642" loading="lazy" alt="카펫 위 양발 검출 결과. 왼발은 빨간색, 오른발은 파란색 마스크와 3D 상자로 표시되어 있다.">
+            <figcaption><b>일반적인 결과</b></figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="../assets/img/feet/result-corner1.webp" width="1140" height="642" loading="lazy" alt="나무 바닥 위 양발 검출 결과. 발 방향이 돌아간 상황에서도 좌우 발이 따로 검출되어 있다.">
+            <figcaption><b>Corner Case 1</b><br>특정 방향의 발을 반대 방향으로 회전 하면서 반대 방향의 발이 사라지는 경우</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="../assets/img/feet/result-edge2.webp" width="657" height="1170" loading="lazy" alt="풀밭에서 3인칭 시점으로 찍은 양발 검출 결과. 오른발은 파란색, 왼발은 빨간색 상자와 키포인트로 표시되어 있다.">
+            <figcaption><b>Edge Case 2</b><br>3인칭 시점에서 self-occlusion (발이 발에 의해 가려지는 경우)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a class="prev" href="semantic-segmentation.html"><span>이전</span><b>Semantic Segmentation</b></a>
+        <a class="next" href="multi-view-3d-pose.html"><span>다음</span><b>Multi-view 3D Pose Estimation</b></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap foot__in">
+      <p>한명규 Han Myungkyu · <a href="mailto:audrbz@naver.com">audrbz@naver.com</a> · <a href="https://github.com/MKHan91">github.com/MKHan91</a></p>
+      <p><a href="#main">맨 위로</a></p>
+    </div>
+  </footer>
+</body>
+</html>
