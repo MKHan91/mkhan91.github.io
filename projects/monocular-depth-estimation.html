@@ -19,8 +19,8 @@
     <div class="wrap mast__in">
       <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
       <nav class="mast__nav" aria-label="주요 메뉴">
-        <a href="../index.html#projects">프로젝트</a>
-        <a href="../index.html#research" aria-current="true"><span class="mast__long">대학원 </span>연구</a>
+        <a href="../index.html#projects" aria-current="true">프로젝트</a>
+        <a href="../index.html#research"><span class="mast__long">대학원 </span>연구</a>
         <a href="../index.html#career"><span class="mast__long">회사 </span>경력</a>
         <a href="#contact">연락처</a>
       </nav>
@@ -44,7 +44,7 @@
         <p class="head__link"><a href="https://github.com/cleinc/bts">https://github.com/cleinc/bts</a></p>
       </header>
 
-      <div class="intro intro--fig">
+      <div class="intro">
         <dl class="facts">
           <dt>간단 소개</dt>
           <dd>
@@ -133,9 +133,11 @@
       <section class="sec" id="architecture" aria-labelledby="arch-title">
         <h2 id="arch-title">제안된 아키텍처 설명</h2>
         <div class="pair pair--arch">
-          <figure class="fig fig--zoom">
+          <figure class="fig fig--zoom fig--scroll">
+            <div class="fig__pan" tabindex="0" role="group" aria-label="전체 네트워크 구조 그림">
               <a href="../assets/img/mde/architecture.webp"><img src="../assets/img/mde/architecture.webp" width="2172" height="1254" loading="lazy" alt="전체 네트워크 구조. 입력 영상이 Dense Feature Extractor와 ASPP를 거친 뒤, 디코더의 각 단계에서 Local Planar Guidance 층(lpg8x8, lpg4x4, lpg2x2)과 1x1 Reduction이 서로 다른 스케일의 깊이 지도를 만들고, 이들을 합쳐 최종 깊이를 예측한다."></a>
-            </figure>
+            </div>
+          </figure>
           <div>
             <h3 class="sub">Novelty</h3>
             <ul class="dots">

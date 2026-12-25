@@ -274,6 +274,7 @@ var { font-style: italic; }
 
 .band { margin-top: clamp(3.5rem, 8vw, 6rem); padding-block: clamp(3rem, 7vw, 5rem); background: var(--bg-soft); border-block: 1px solid var(--line); }
 .band .sec { padding-top: 0; }
+.hero-bg + .band { margin-top: 0; }
 
 .sub {
   font-size: 1.375rem;
@@ -296,6 +297,7 @@ var { font-style: italic; }
 .statements li { position: relative; padding-left: 1.4em; color: var(--ink-2); }
 .statements li::before { content: ""; position: absolute; left: 0.15em; top: 0.72em; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--accent); }
 .statements b { color: var(--ink); }
+.nowrap { white-space: nowrap; }
 
 /* ---------- home: process steps ---------- */
 
@@ -379,7 +381,6 @@ var { font-style: italic; }
 .head__period { margin-top: 0.75rem; color: var(--muted); }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2rem, 5vw, 3rem); align-items: start; }
-.intro--fig { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 
 .onpage { margin-top: clamp(2rem, 5vw, 3rem); display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.9375rem; }
 .onpage a { text-decoration: none; padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink-2); font-weight: 500; transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease); }
@@ -415,7 +416,7 @@ var { font-style: italic; }
 .card > h3 { font-size: 1.375rem; font-weight: 700; margin-bottom: 1rem; }
 .card > * + * { margin-top: 0.75rem; }
 
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); align-items: start; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); align-items: stretch; }
 
 /* ---------- problem / solution ---------- */
 
@@ -465,9 +466,6 @@ var { font-style: italic; }
 .fig--zoom a img { border: 1px solid var(--line); transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .fig--zoom a:hover img { border-color: var(--line-strong); box-shadow: var(--shadow-2); }
 .fig--scroll .fig__pan { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; }
-.fig--scroll .fig__pan img { min-width: 46rem; }
-.fig--scroll .diagram { min-width: 62rem; }
-.fig--scroll-s .fig__pan img { min-width: 34rem; }
 
 .diagram { display: block; width: 100%; height: auto; }
 .diagram__soft rect { fill: var(--accent-soft); }
@@ -501,7 +499,7 @@ var { font-style: italic; }
 .flow .arrow { width: clamp(2rem, 6vw, 4rem); height: 0.75rem; flex: none; color: var(--muted); }
 .flow__label { color: var(--accent-ink); font-weight: 650; font-size: 0.9375rem; text-align: center; }
 
-.results-3 { display: grid; grid-template-columns: 1.74fr 1.74fr 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: start; margin-top: 1.25rem; }
+.results-3 { display: grid; grid-template-columns: 3.16fr 3.16fr 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: start; margin-top: 1.25rem; }
 
 /* ---------- tables ---------- */
 
@@ -572,7 +570,6 @@ img.w-s, img.w-m { margin-inline: 0; }
 
 .arch-notes { margin-block: clamp(2rem, 4vw, 3rem); }
 .bench { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
-.bench .fig--zoom { max-width: 36rem; }
 .fig--still { margin-top: clamp(2rem, 5vw, 3.5rem); }
 
 .flow--app { align-items: flex-start; flex-wrap: nowrap; }
@@ -622,7 +619,6 @@ img.w-s, img.w-m { margin-inline: 0; }
 
 @media (max-width: 62rem) {
   .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .intro--fig { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats > div:nth-child(3) { border-left: 0; }
   .stats > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -660,6 +656,10 @@ img.w-s, img.w-m { margin-inline: 0; }
   .flow__mid { padding-top: 0; }
   .flow__mid .arrow { transform: rotate(90deg); }
   .bench > :first-child .fig img { max-width: 13rem; }
+  .fig--scroll .fig__pan img { min-width: 46rem; }
+  .fig--scroll .diagram { min-width: 62rem; }
+  .fig--scroll-s .fig__pan img { min-width: 34rem; }
+  .pair--results { row-gap: 2.5rem; }
   .fig__pan::after,
   .table-scroll:has(.t-spec)::after {
     content: "옆으로 밀어서 전체 보기";
