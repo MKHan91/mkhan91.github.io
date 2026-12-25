@@ -1,0 +1,669 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T12:08:00Z",
+  "title": "Design System: Han Myungkyu Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "#fdfbf5",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272623",
+          "#464540",
+          "#686661",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161616",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3a3a38",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262625",
+          "#454543",
+          "#666664",
+          "#898987",
+          "#aeaeac",
+          "#d1d1d0",
+          "#eeeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#5d6470",
+        "tonalRamp": [
+          "#090b0f",
+          "#22272e",
+          "#3f4550",
+          "#5f6672",
+          "#838995",
+          "#a9aeb7",
+          "#ced1d7",
+          "#edeef1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "#e3ddd0",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29261f",
+          "#49453a",
+          "#6b665a",
+          "#8e897e",
+          "#b1aea5",
+          "#d3d1cc",
+          "#efeeec"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Research Green",
+        "canonical": "#006635",
+        "tonalRamp": [
+          "#001004",
+          "#003016",
+          "#00542a",
+          "#217846",
+          "#539b6c",
+          "#8abc98",
+          "#bbdac3",
+          "#e5f3e8"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Company Violet",
+        "canonical": "#5e17eb",
+        "tonalRamp": [
+          "#0b002e",
+          "#27006e",
+          "#4600b6",
+          "#6528f5",
+          "#816dff",
+          "#a6a1ff",
+          "#cbcbff",
+          "#ecedff"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Personal Orange Mark",
+        "canonical": "#ff8438",
+        "tonalRamp": [
+          "#190500",
+          "#421900",
+          "#702f00",
+          "#a24800",
+          "#d16721",
+          "#e8986d",
+          "#f8c4aa",
+          "#ffeadf"
+        ]
+      },
+      "orange-ink": {
+        "role": "primary",
+        "displayName": "Personal Orange Ink",
+        "canonical": "#a84d10",
+        "tonalRamp": [
+          "#190500",
+          "#421800",
+          "#712f00",
+          "#a24805",
+          "#c47042",
+          "#dd9d7d",
+          "#f0c7b3",
+          "#fdeae1"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Result Red",
+        "canonical": "#cf1322",
+        "tonalRamp": [
+          "#1f0001",
+          "#4f0005",
+          "#86000e",
+          "#c1001a",
+          "#e64b47",
+          "#f9897f",
+          "#ffbfb7",
+          "#ffe9e6"
+        ]
+      },
+      "navy": {
+        "role": "secondary",
+        "displayName": "Table Navy",
+        "canonical": "#002060",
+        "tonalRamp": [
+          "#010921",
+          "#0a2351",
+          "#1f4281",
+          "#3d64aa",
+          "#6489ca",
+          "#92afe0",
+          "#c0d2f1",
+          "#e7effd"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Wordmark Blue",
+        "canonical": "#2a49cf",
+        "tonalRamp": [
+          "#020232",
+          "#0a1171",
+          "#1a2fad",
+          "#3255db",
+          "#577ff9",
+          "#8aabff",
+          "#bdd0ff",
+          "#e7eeff"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Wordmark Gold",
+        "canonical": "#7d5700",
+        "tonalRamp": [
+          "#120900",
+          "#352300",
+          "#5c3f00",
+          "#855e0f",
+          "#a68345",
+          "#c4aa7f",
+          "#dfcfb4",
+          "#f5ede1"
+        ]
+      },
+      "deepixel": {
+        "role": "secondary",
+        "displayName": "Wordmark Navy",
+        "canonical": "#132949",
+        "tonalRamp": [
+          "#040b17",
+          "#17273e",
+          "#2f4666",
+          "#4e678c",
+          "#738bad",
+          "#9eafc9",
+          "#c7d2e3",
+          "#eaeff7"
+        ]
+      },
+      "blue-deep": {
+        "role": "secondary",
+        "displayName": "Overlay Blue",
+        "canonical": "#1800ad",
+        "tonalRamp": [
+          "#030034",
+          "#0d0678",
+          "#1d26b6",
+          "#344ee6",
+          "#587cff",
+          "#8caaff",
+          "#bed0ff",
+          "#e8eeff"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Table Grid",
+        "canonical": "#cfcac4",
+        "tonalRamp": [
+          "#0c0b09",
+          "#292622",
+          "#484440",
+          "#6a6560",
+          "#8d8883",
+          "#b0ada9",
+          "#d2d0ce",
+          "#efeeed"
+        ]
+      },
+      "lavender": {
+        "role": "tertiary",
+        "displayName": "Diagram Lavender",
+        "canonical": "#f3e7f3",
+        "tonalRamp": [
+          "#0d0a0d",
+          "#2a242b",
+          "#4b424b",
+          "#6c626d",
+          "#8f858f",
+          "#b3abb2",
+          "#d4cfd4",
+          "#f0eef0"
+        ]
+      },
+      "card": {
+        "role": "tertiary",
+        "displayName": "Card Blush",
+        "canonical": "#fbf5f2",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#292624",
+          "#484442",
+          "#6a6562",
+          "#8d8886",
+          "#b1adab",
+          "#d3d0cf",
+          "#efeeee"
+        ]
+      },
+      "card-line": {
+        "role": "tertiary",
+        "displayName": "Lavender Line",
+        "canonical": "#e8ddf4",
+        "tonalRamp": [
+          "#0d0a10",
+          "#2a2330",
+          "#494152",
+          "#6b6175",
+          "#8e8598",
+          "#b1abb9",
+          "#d3cfd8",
+          "#efedf2"
+        ]
+      },
+      "problem": {
+        "role": "tertiary",
+        "displayName": "Problem Peach",
+        "canonical": "#fdebdd",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2e241c",
+          "#504237",
+          "#726357",
+          "#95867b",
+          "#b7aca3",
+          "#d7cfca",
+          "#f1eeeb"
+        ]
+      },
+      "problem-line": {
+        "role": "tertiary",
+        "displayName": "Peach Line",
+        "canonical": "#f1d6c2",
+        "tonalRamp": [
+          "#110905",
+          "#322317",
+          "#554030",
+          "#78614f",
+          "#9a8474",
+          "#bbaa9e",
+          "#d9cfc7",
+          "#f2edea"
+        ]
+      },
+      "problem-ink": {
+        "role": "primary",
+        "displayName": "Problem Label Ink",
+        "canonical": "#a84d10",
+        "tonalRamp": [
+          "#190500",
+          "#421800",
+          "#712f00",
+          "#a24805",
+          "#c47042",
+          "#dd9d7d",
+          "#f0c7b3",
+          "#fdeae1"
+        ]
+      },
+      "solution": {
+        "role": "tertiary",
+        "displayName": "Solution Mint",
+        "canonical": "#edf6e1",
+        "tonalRamp": [
+          "#0a0c07",
+          "#24281d",
+          "#414838",
+          "#626957",
+          "#858c7b",
+          "#abb0a3",
+          "#cfd2ca",
+          "#edefeb"
+        ]
+      },
+      "solution-line": {
+        "role": "tertiary",
+        "displayName": "Mint Line",
+        "canonical": "#d3e5cb",
+        "tonalRamp": [
+          "#080d06",
+          "#202a1b",
+          "#3c4a36",
+          "#5c6c55",
+          "#808e79",
+          "#a7b2a2",
+          "#ccd3c9",
+          "#ecf0eb"
+        ]
+      },
+      "pill": {
+        "role": "tertiary",
+        "displayName": "Pill Stone",
+        "canonical": "#e7e3df",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#474441",
+          "#696562",
+          "#8c8885",
+          "#b0adab",
+          "#d2d1cf",
+          "#efeeed"
+        ]
+      },
+      "th-pink": {
+        "role": "tertiary",
+        "displayName": "Header Pink",
+        "canonical": "#e9d0db",
+        "tonalRamp": [
+          "#10090c",
+          "#2f2228",
+          "#523f47",
+          "#755f69",
+          "#97838c",
+          "#b9a9b0",
+          "#d8ced2",
+          "#f2edef"
+        ]
+      },
+      "th-green": {
+        "role": "tertiary",
+        "displayName": "Header Green",
+        "canonical": "#d9ead3",
+        "tonalRamp": [
+          "#080d07",
+          "#202a1d",
+          "#3c4938",
+          "#5c6b57",
+          "#808e7b",
+          "#a7b2a3",
+          "#cdd3ca",
+          "#ecefeb"
+        ]
+      },
+      "th-peach": {
+        "role": "tertiary",
+        "displayName": "Header Peach",
+        "canonical": "#fbe4cc",
+        "tonalRamp": [
+          "#100a04",
+          "#302416",
+          "#53412e",
+          "#76624d",
+          "#988672",
+          "#b9ab9d",
+          "#d8cfc6",
+          "#f2eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Project page h1. Fluid: clamp(1.875rem, 1.3rem + 2.4vw, 2.5rem)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2, always in the section ink, and the name on the home cover. Fluid: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings, sub-headings, table titles; problem and solution labels at weight 500."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Korean running text at line-height 1.8; 1.75 under 48rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Masthead links, breadcrumb, on-page index, notes, footer."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions, pager direction labels, pills, plain table."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 1px 2px rgb(22 22 22 / 0.04), 0 10px 24px -14px rgb(22 22 22 / 0.14)",
+        "purpose": "The only drop shadow (--shadow): data cards, problem cards, solution cards. Removed in print."
+      },
+      {
+        "name": "pinned-column-line",
+        "value": "inset -1px 0 0 #cfcac4",
+        "purpose": "Redraws the right grid line of the spec table's sticky first column. A line, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for link color and underline transitions (--ease)."
+      },
+      {
+        "name": "link-transition",
+        "value": "text-decoration-color 0.2s, color 0.2s",
+        "purpose": "Hover feedback on every link; the only state transition in the build."
+      },
+      {
+        "name": "progress",
+        "value": "progress linear both; animation-timeline: scroll(root)",
+        "purpose": "Reading-progress rule under the masthead, scaleX 0 to 1 with page scroll. CSS only; stays at zero width without scroll-timeline support."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Smooth scrolling off, transitions and animations cut to 0.01ms, progress rule hidden."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-three-up",
+        "value": "60rem"
+      },
+      {
+        "name": "single-column",
+        "value": "48rem"
+      },
+      {
+        "name": "narrow-masthead",
+        "value": "23rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Masthead with progress rule",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Sticky running head on every page; the 2px rule along its bottom edge fills with the section ink as the page scrolls (shown here at a fixed 40%).",
+      "html": "<header class=\"ds-mast\"><div class=\"ds-mast__in\"><a class=\"ds-mast__name\" href=\"#\"><b>한명규</b><span>Han Myungkyu</span></a><nav class=\"ds-mast__nav\" aria-label=\"주요 메뉴\"><a href=\"#\">목차</a><a href=\"#\">대학원 연구</a><a href=\"#\" aria-current=\"true\">회사 경력</a><a href=\"#\">연락처</a></nav></div><div class=\"ds-mast__progress\" aria-hidden=\"true\"></div></header>",
+      "css": ".ds-mast { --ds-accent: var(--violet, #5e17eb); position: relative; background: color-mix(in srgb, var(--paper, #fdfbf5) 94%, transparent); border-bottom: 1px solid var(--rule, #e3ddd0); font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); color: var(--ink, #161616); line-height: 1.8; } .ds-mast__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--mast-h, 3.5rem); padding-inline: clamp(1.25rem, 4vw, 3rem); } .ds-mast__name { font-size: 1.0625rem; color: inherit; text-decoration: none; white-space: nowrap; } .ds-mast__name b { font-weight: 700; margin-right: 0.4em; } .ds-mast__nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.75rem); font-size: 0.9375rem; } .ds-mast__nav a { color: inherit; text-decoration: none; padding-block: 0.35rem; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mast__nav a:hover, .ds-mast__nav a[aria-current] { color: var(--ds-accent); } .ds-mast a:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; border-radius: 3px; } .ds-mast__progress { position: absolute; inset: auto 0 -1px 0; height: 2px; background: var(--ds-accent); transform-origin: 0 50%; transform: scaleX(0.4); } @media (max-width: 48rem) { .ds-mast__name span { display: none; } } @media (max-width: 23rem) { .ds-mast__nav { gap: 0.75rem; font-size: 0.875rem; } }"
+    },
+    {
+      "name": "Breadcrumb",
+      "kind": "nav",
+      "refersTo": "breadcrumb",
+      "description": "Opens every project page; muted trail with the last item in the section ink at 700.",
+      "html": "<nav aria-label=\"현재 위치\"><ol class=\"ds-crumbs\"><li><a href=\"#\">목차</a></li><li><a href=\"#\">회사 경력</a></li><li><a class=\"ds-crumbs__sec\" href=\"#\">DEEPIXEL</a></li></ol></nav>",
+      "css": ".ds-crumbs { --ds-accent: var(--violet, #5e17eb); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem; margin: 0; padding: 0; list-style: none; font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 0.9375rem; line-height: 1.8; color: var(--muted, #5d6470); } .ds-crumbs a { color: var(--muted, #5d6470); text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-crumbs a:hover { color: var(--ds-accent); } .ds-crumbs a:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; border-radius: 3px; } .ds-crumbs li + li::before { content: \"/\"; margin-right: 0.6rem; color: var(--rule, #e3ddd0); } .ds-crumbs .ds-crumbs__sec { color: var(--ds-accent); font-weight: 700; }"
+    },
+    {
+      "name": "Fact list",
+      "kind": "custom",
+      "refersTo": "fact-list",
+      "description": "The deck's underlined field labels as a two-column definition list; labels stack above values under 48rem.",
+      "html": "<dl class=\"ds-facts\"><dt>간단 소개</dt><dd><b>모바일 CPU 환경</b>에서 동작하는 on-device AI 기반 <b>실시간 발(Feet) 탐지 알고리즘</b> 개발</dd><dt>기술 스택</dt><dd>Tensorflow, Python, C++, Docker</dd><dt>역할</dt><dd>End-to-End로 데이터 수집 및 정제 부터 CNN 아키텍처 및 학습 파이프라인 구축까지</dd></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.6rem 1.5rem; margin: 0; font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; overflow-wrap: anywhere; } .ds-facts dt { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; } .ds-facts dd { margin: 0; } .ds-facts b { font-weight: 700; } @media (max-width: 48rem) { .ds-facts { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; line-height: 1.75; } .ds-facts dd { margin-bottom: 1.25rem; } .ds-facts dd:last-child { margin-bottom: 0; } }"
+    },
+    {
+      "name": "Data card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The deck's lavender-bordered card for datasets and facts; also the shell of the home contents and career cards.",
+      "html": "<div class=\"ds-card\"><h3>학습 데이터</h3><p><b>개수:</b> 대략 3만3천장</p><p><b>카테고리 구성:</b> 오른발, 왼발 및 양발로 구성된 다양한 상태와 포즈</p><p><b>수집 방법:</b> 직접 촬영 및 외주</p></div>",
+      "css": ".ds-card { background: var(--card, #fbf5f2); border: 2px solid var(--card-line, #e8ddf4); border-radius: var(--radius, 14px); padding: clamp(1.25rem, 2.6vw, 1.75rem); box-shadow: var(--shadow, 0 1px 2px rgb(22 22 22 / 0.04), 0 10px 24px -14px rgb(22 22 22 / 0.14)); font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; overflow-wrap: anywhere; } .ds-card > * { margin: 0; } .ds-card > * + * { margin-top: 0.75rem; } .ds-card > h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.35; margin-bottom: 1rem; } .ds-card b { font-weight: 700; }"
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Domain tag on a home career card; ink text, or blue or gold to match the company wordmark. Not interactive.",
+      "html": "<p class=\"ds-pills\"><span class=\"ds-pill\">Industrial AI</span><span class=\"ds-pill ds-pill--blue\">Medical AI</span><span class=\"ds-pill ds-pill--gold\">Computer Vision</span></p>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); } .ds-pill { display: inline-block; padding: 0.2rem 0.9rem; border-radius: 999px; background: var(--pill, #e7e3df); color: var(--ink, #161616); font-size: 0.875rem; font-weight: 500; line-height: 1.8; } .ds-pill--blue { color: var(--blue, #2a49cf); } .ds-pill--gold { color: var(--gold, #7d5700); }"
+    },
+    {
+      "name": "Problem and solution pair",
+      "kind": "card",
+      "refersTo": "card-problem",
+      "description": "Signature component: a peach problem card always beside a mint solution card, equal height; stacks problem-first under 48rem.",
+      "html": "<div class=\"ds-ps\"><div class=\"ds-ps__box ds-ps__box--problem\"><h3 class=\"ds-ps__label\">현상 분석 및 문제 정의</h3><h4>ill-posed 문제</h4><p>하나의 2D 장면으로 투영될 수 있는 3D 장면은 무수히 많기 때문에 정확한 깊이를 추정하긴 어렵다.</p></div><div class=\"ds-ps__box ds-ps__box--solution\"><h3 class=\"ds-ps__label\">솔루션</h3><h4>국소 평면 가정 (Local Planar Assumption)</h4><p>각 픽셀 위치에서 하나의 국소 평면이 존재하여 그 평면으로부터 거리를 추정할 수 있다면 기하학적 관계를 설명하여 세밀한 뎁스 추정이 가능하다는 가정</p></div></div>",
+      "css": ".ds-ps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); align-items: stretch; font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; overflow-wrap: anywhere; } .ds-ps__box { border: 2px solid; border-radius: var(--radius, 14px); padding: clamp(1.25rem, 2.6vw, 1.75rem); box-shadow: var(--shadow, 0 1px 2px rgb(22 22 22 / 0.04), 0 10px 24px -14px rgb(22 22 22 / 0.14)); } .ds-ps__box--problem { background: var(--problem, #fdebdd); border-color: var(--problem-line, #f1d6c2); } .ds-ps__box--solution { background: var(--solution, #edf6e1); border-color: var(--solution-line, #d3e5cb); } .ds-ps__box > * { margin: 0; } .ds-ps__box > * + * { margin-top: 0.9rem; } .ds-ps__box > .ds-ps__label { position: relative; font-size: 1.375rem; font-weight: 500; line-height: 1.35; padding-bottom: 0.7rem; margin-bottom: 1.25rem; } .ds-ps__label::after { content: \"\"; position: absolute; left: 0; bottom: 0; width: min(60%, 16rem); height: 1px; background: currentColor; } .ds-ps__box--problem .ds-ps__label { color: var(--problem-ink, #a84d10); } .ds-ps__box--solution .ds-ps__label { color: var(--green, #006635); } .ds-ps__box h4 { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; } @media (max-width: 48rem) { .ds-ps { grid-template-columns: minmax(0, 1fr); line-height: 1.75; } }"
+    },
+    {
+      "name": "Result table",
+      "kind": "custom",
+      "refersTo": "table-result-head",
+      "description": "Benchmark table: navy header, ink grid, best score per column in red at 700. Holds 38rem in a focusable scroll region, then tightens to fit under 48rem.",
+      "html": "<div class=\"ds-result\"><h3 class=\"ds-result__title\" id=\"ds-quant-title\">정량적 평가: 숫자가 낮을 수록 좋은 성능</h3><div class=\"ds-result-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"ds-quant-title\"><table class=\"ds-t-navy\"><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">SILog</th><th scope=\"col\">sqErrorRel (%)</th><th scope=\"col\">absErrorRel (%)</th><th scope=\"col\">iRMSE (1/km)</th></tr></thead><tbody><tr><th scope=\"row\">CVPR 2018 (Fu et al.)</th><td>11.77</td><td>2.23</td><td class=\"ds-best\">8.78</td><td>12.98</td></tr><tr class=\"ds-ours\"><th scope=\"row\">Ours</th><td class=\"ds-best\">11.67</td><td class=\"ds-best\">2.21</td><td>9.04</td><td class=\"ds-best\">12.23</td></tr></tbody></table></div></div>",
+      "css": ".ds-result { --ds-accent: var(--green, #006635); font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; } .ds-result__title { margin: 0 0 1rem; font-size: 1.375rem; font-weight: 700; line-height: 1.35; } .ds-result-scroll { overflow-x: auto; overscroll-behavior-x: contain; } .ds-result-scroll:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; border-radius: 3px; } .ds-t-navy { border-collapse: collapse; width: 100%; min-width: 38rem; border: 2px solid var(--ink, #161616); background: var(--white, #fff); font-variant-numeric: tabular-nums; } .ds-t-navy th, .ds-t-navy td { padding: 0.7rem 0.9rem; text-align: center; font-weight: 400; border: 1px solid var(--ink, #161616); } .ds-t-navy thead th { background: var(--navy, #002060); color: var(--white, #fff); font-weight: 500; font-size: 1.0625rem; } .ds-t-navy .ds-ours th { text-align: right; font-weight: 700; } .ds-t-navy .ds-best { color: var(--red, #cf1322); font-weight: 700; } @media (max-width: 48rem) { .ds-t-navy { min-width: 0; font-size: 0.8125rem; } .ds-t-navy th, .ds-t-navy td { padding: 0.55rem 0.25rem; } .ds-t-navy thead th { font-size: 0.8125rem; } }"
+    },
+    {
+      "name": "Spec table",
+      "kind": "custom",
+      "refersTo": "table-spec-head",
+      "description": "Dense device table with color-coded header groups: pink for device facts, green for targets, peach for measured results in red. First column stays pinned while it scrolls (sample trimmed from ten columns to seven).",
+      "html": "<div class=\"ds-spec\"><h3 class=\"ds-spec__title\" id=\"ds-speed-title\">정량적 평가 - 추론 속도</h3><div class=\"ds-spec-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"ds-speed-title\"><table class=\"ds-t-spec\"><thead><tr><th scope=\"col\">Phone Model</th><th scope=\"col\">CPU Name</th><th scope=\"col\">Tier</th><th scope=\"col\" class=\"ds-g\">Target ms</th><th scope=\"col\" class=\"ds-g\">Target CPU</th><th scope=\"col\" class=\"ds-p ds-sep\">Inference [ms]</th><th scope=\"col\" class=\"ds-p\">CPU [%]</th></tr></thead><tbody><tr><th scope=\"row\">Samsung Galaxy S9</th><td>Exynos 9810</td><td>Android-Low</td><td>20</td><td>10</td><td class=\"ds-out ds-sep\">7~8</td><td class=\"ds-out\">~3</td></tr><tr><th scope=\"row\">Samsung Galaxy S22</th><td>Snapdragon 8 Gen 1</td><td>Android-High</td><td>5</td><td>4</td><td class=\"ds-out ds-sep\">~4.2</td><td class=\"ds-out\">~1.5</td></tr></tbody></table></div></div>",
+      "css": ".ds-spec { --ds-accent: var(--violet, #5e17eb); font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; } .ds-spec__title { margin: 0 0 1rem; font-size: 1.375rem; font-weight: 700; line-height: 1.35; } .ds-spec-scroll { overflow-x: auto; overscroll-behavior-x: contain; } .ds-spec-scroll:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; border-radius: 3px; } .ds-t-spec { border-collapse: collapse; width: 100%; min-width: 58rem; background: var(--white, #fff); font-size: 0.8125rem; line-height: 1.5; font-variant-numeric: tabular-nums; } .ds-t-spec th, .ds-t-spec td { border: 1px solid var(--grid, #cfcac4); padding: 0.8rem 0.5rem; text-align: center; font-weight: 400; } .ds-t-spec tbody th, .ds-t-spec tbody td { white-space: nowrap; } .ds-t-spec thead th { background: var(--th-pink, #e9d0db); font-weight: 500; } .ds-t-spec thead th.ds-g { background: var(--th-green, #d9ead3); } .ds-t-spec thead th.ds-p { background: var(--th-peach, #fbe4cc); } .ds-t-spec td.ds-out { color: var(--red, #cf1322); font-weight: 500; } .ds-t-spec .ds-sep { border-left: 2px solid var(--ink, #161616); } .ds-t-spec tbody th, .ds-t-spec thead tr:first-child th:first-child { position: sticky; left: 0; z-index: 1; box-shadow: inset -1px 0 0 var(--grid, #cfcac4); } .ds-t-spec tbody th { background: var(--white, #fff); } @media (max-width: 48rem) { .ds-spec-scroll::after { content: \"옆으로 밀어서 전체 보기\"; display: block; position: sticky; left: 0; width: fit-content; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--muted, #5d6470); } }"
+    },
+    {
+      "name": "Figure with pan",
+      "kind": "custom",
+      "refersTo": "figure-caption",
+      "description": "Wide diagram in a focusable frame that keeps it at least 46rem wide and scrolls sideways, with an optional text disclosure. Most figures are raster crops from the deck; this sample is drawn in the style of the one inline SVG diagram.",
+      "html": "<figure class=\"ds-fig\"><div class=\"ds-fig__pan\" tabindex=\"0\" role=\"group\" aria-label=\"학습 파이프라인 그림\"><svg class=\"ds-diagram\" viewBox=\"0 0 736 200\" role=\"img\" aria-label=\"입력이 Data Augmentation을 거쳐 Stage 1과 Stage 2로 들어가는 흐름\"><g class=\"ds-diagram__soft\"><rect x=\"204\" y=\"64\" width=\"184\" height=\"72\" rx=\"10\"/></g><g class=\"ds-diagram__box\"><rect x=\"24\" y=\"72\" width=\"136\" height=\"56\" rx=\"10\"/><rect x=\"432\" y=\"20\" width=\"280\" height=\"60\" rx=\"10\"/><rect x=\"432\" y=\"120\" width=\"280\" height=\"60\" rx=\"10\"/></g><g class=\"ds-diagram__line\"><path d=\"M160 100h40M194 95l6 5-6 5\"/><path d=\"M388 100h22V50h18M422 45l6 5-6 5\"/><path d=\"M410 100v50h18M422 145l6 5-6 5\"/></g><g class=\"ds-diagram__text\" text-anchor=\"middle\"><text x=\"92\" y=\"106\">80×128×3</text><text x=\"296\" y=\"106\">Data Augmentation</text><text x=\"572\" y=\"56\">Stage 1 · 2-Point Keypoints</text><text x=\"572\" y=\"156\">Stage 2 · 6-Point Keypoints</text></g></svg></div><details><summary>그림 속 설명을 글로 보기</summary><dl><div><dt>Stage 1</dt><dd>발의 위치와 발의 방향을 추정하기 위한 키포인트 예측</dd></div><div><dt>Stage 2</dt><dd>6-DoF Pose Estimation을 위한 키포인트 예측</dd></div></dl></details><figcaption>학습 파이프라인</figcaption></figure>",
+      "css": ".ds-fig { --ds-accent: var(--violet, #5e17eb); margin: 0; font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; overflow-wrap: anywhere; } .ds-fig__pan { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 6px; } .ds-fig__pan:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; } .ds-diagram { display: block; width: 100%; min-width: 46rem; height: auto; } .ds-diagram__soft rect { fill: var(--lavender, #f3e7f3); } .ds-diagram__box rect { fill: var(--white, #fff); stroke: var(--ink, #161616); stroke-width: 2; } .ds-diagram__line path { fill: none; stroke: var(--ink, #161616); stroke-width: 2; } .ds-diagram__text { font-size: 0.9375rem; fill: var(--ink, #161616); } .ds-fig figcaption { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.55; color: var(--ink-2, #3a3a38); text-align: center; } .ds-fig details { margin-top: 0.9rem; font-size: 0.9375rem; text-align: left; } .ds-fig summary { cursor: pointer; width: fit-content; color: var(--ds-accent); font-weight: 500; } .ds-fig summary:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; border-radius: 3px; } .ds-fig details[open] summary { margin-bottom: 0.75rem; } .ds-fig details dl { display: grid; gap: 0.75rem; max-width: 46em; margin: 0; } .ds-fig details dt { font-weight: 700; } .ds-fig details dd { margin: 0; } @media (max-width: 48rem) { .ds-fig__pan::after { content: \"옆으로 밀어서 전체 보기\"; display: block; position: sticky; left: 0; width: fit-content; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--muted, #5d6470); } }"
+    },
+    {
+      "name": "Pager",
+      "kind": "nav",
+      "refersTo": "pager",
+      "description": "Closes every project page: previous on the left, next on the right, each a muted direction label over the project title.",
+      "html": "<nav class=\"ds-pager\" aria-label=\"다른 프로젝트\"><a class=\"ds-pager__prev\" href=\"#\"><span>이전</span><b>Semantic Segmentation</b></a><a class=\"ds-pager__next\" href=\"#\"><span>다음</span><b>Multi-view 3D Pose Estimation</b></a></nav>",
+      "css": ".ds-pager { --ds-accent: var(--violet, #5e17eb); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--rule, #e3ddd0); font-family: var(--font, \"Noto Sans KR\", system-ui, -apple-system, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif); font-size: 1.0625rem; line-height: 1.8; color: var(--ink, #161616); word-break: keep-all; overflow-wrap: anywhere; } .ds-pager a { display: grid; gap: 0.15rem; color: inherit; text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-pager a:hover { color: var(--ds-accent); } .ds-pager a:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 3px; border-radius: 3px; } .ds-pager span { font-size: 0.875rem; color: var(--muted, #5d6470); } .ds-pager b { font-size: 1.0625rem; font-weight: 500; } .ds-pager .ds-pager__next { grid-column: 2; text-align: right; } @media (max-width: 48rem) { .ds-pager { grid-template-columns: minmax(0, 1fr); } .ds-pager .ds-pager__next { grid-column: auto; text-align: left; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Deck, Re-set as a Document",
+    "overview": "The site is the owner's 38-slide Canva deck taken out of its 16:9 frames and re-set as a home page plus six project documents. Every visual decision is inherited from that deck: a cream paper ground, near-black Noto Sans KR, three section inks for wayfinding, lavender-bordered data cards, a peach problem card beside a mint solution card, underlined field labels, and navy-headed result tables with the best scores in red. The web adds only what a document needs and a slide does not: a masthead, a breadcrumb, an on-page index, a pager, and a reading-progress rule.\n\nThe mode is Read, and the copy is Korean first. Text is set for long reading (17px at line-height 1.8, lines breaking between words, never inside them), and proof comes from the deck's own evidence: HTML tables for numbers, raster crops for architecture diagrams and result images. Surfaces are flat fills held by hairlines; one soft shadow sits under the three card kinds and nowhere else.\n\nThe system refuses the engineer-portfolio default of a dark hero over a grid of identical project tiles, and it never shrinks a slide to fit a screen. It departs from the deck in three places only, each for WCAG AA contrast on the paper: orange text uses the darker orange ink, emphasis red is a deeper red than the deck's pure red, and muted gray is a contrast-safe slate. The direction contract records a marginally different cream and the bright orange as the personal-project ink; the shipped values in the frontmatter are canonical.",
+    "keyCharacteristics": [
+      "Cream paper, near-black ink, one type family in three weights.",
+      "One section ink per page: green for graduate research, violet for company work, orange for personal projects.",
+      "Problem and solution always side by side: peach on the left, mint on the right.",
+      "Numbers in real tables with tabular figures; diagrams as raster crops with Korean alt text.",
+      "Flat surfaces, 1px rules, one soft card shadow, no gradients or blur.",
+      "No buttons or forms: every interactive element is a link, a focusable scroll region, or a disclosure."
+    ],
+    "rules": [
+      {
+        "name": "The Section Ink Rule",
+        "body": "A page has one section ink. `body[data-section]` sets `--accent`, and that single ink colors the section headings, the current masthead link, the last breadcrumb item, link hover and underline, the focus ring, the text selection, and the progress rule. The home page is the only place the three inks meet as wayfinding, each scoped to its own block with `sec--green`, `sec--violet`, or `sec--orange`. Problem and solution labels are the one fixed exception: they keep orange ink and green on every page, whatever the section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Oranges Rule",
+        "body": "Bright orange (`orange`) is 2.36:1 on paper and never sets text. Orange text is always `orange-ink` (5.43:1 on paper). The pair is wired as `--accent` (text) and `--accent-mark` (marks).",
+        "section": "colors"
+      },
+      {
+        "name": "The Peach-and-Mint Pair Rule",
+        "body": "A problem card never appears without its solution card in the same row. Peach means \"what went wrong\", mint means \"what fixed it\", and neither fill is used for anything else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Keep-All Rule",
+        "body": "Korean lines break between words, never inside them: `word-break: keep-all`, with `overflow-wrap: anywhere` as the fallback for long Latin strings and URLs. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Tables set `font-variant-numeric: tabular-nums` by default, and dates and counts in running text take it through the `num` class, so columns of scores align.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "The card shadow is the only drop shadow in the system and belongs to the three card kinds. Tables, figures, the masthead, and the pager stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set `data-section` on `body` (`research`, `work`, `personal`, or `home`) and let `--accent` color headings, links, focus, and the progress rule.",
+      "Do use `orange-ink` (#a84d10) for any orange text and keep `orange` (#ff8438) for marks such as the progress rule and list dots.",
+      "Do place every problem card beside a solution card in one two-column row, peach first, mint second.",
+      "Do keep Korean body text at line-height 1.8 with `word-break: keep-all`, and limit weights to 400, 500, and 700.",
+      "Do put numbers in real tables with tabular figures, the best score in `red` (#cf1322) at 700.",
+      "Do keep the spec table and wide diagrams in a focusable, labelled scroll region with a minimum width, and let the simpler tables tighten to fit a phone.",
+      "Do give every raster explicit width and height, Korean alt text that states what the figure shows, and its origin note.",
+      "Do keep text pairings at WCAG AA or better; the lowest shipped pairing is red on the peach card at 4.80:1."
+    ],
+    "donts": [
+      "Don't set text in bright orange (#ff8438); it is 2.36:1 on paper.",
+      "Don't bring back the deck's pure red or its original gray for text; `red` and `muted` are the contrast-safe replacements.",
+      "Don't let a second section ink color headings, links, or the progress rule on a project page, and don't add a new hue for wayfinding.",
+      "Don't use peach or mint fills for anything other than the problem and solution pair.",
+      "Don't add a shadow to anything except the three card kinds, and don't add gradients, blur, or glass; every surface is a flat fill with a 1px or 2px line.",
+      "Don't open with a dark hero or lay projects out as a grid of identical tiles.",
+      "Don't paste a whole slide as an image; re-set its text as HTML and keep rasters for diagrams and result images.",
+      "Don't add entrance or scroll-triggered animation to reading content; motion is limited to 0.2s link color changes and the scroll-linked progress rule, both disabled under reduced motion."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "41d0ac5c5a10d3a569a0b1ca7819299a6a7dc732c6602b63f86997b9040514b4"
+  }
+}
