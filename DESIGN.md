@@ -386,6 +386,7 @@ One base: white ground, a 1px `line` frame with 14px corners, rows divided by ha
 - **Result table:** benchmark comparisons, 38rem minimum. The "ours" row is filled `accent-soft` with its row header at 700.
 - **Spec table:** dense device and accuracy data at data size, 58rem minimum, with column hairlines, no wrapping in body cells, and a pinned first column. Target header cells are `good` on `good-head`; measured header cells are `accent-ink` on `accent-soft`; measured values are `accent` at 700, and a `line-strong` divider precedes them.
 - **Lines table and plain table:** small comparisons (24rem and 25rem minimum; the plain table at caption size).
+- **Text table:** sentences rather than figures (stage comparisons, limits and responses), 44rem minimum. Body cells are left-aligned in `ink-2` with bold terms in `ink`; row headers do not wrap. It keeps its minimum width on small screens and scrolls sideways with the same hint as the spec table.
 
 Every table sits in a focusable, labelled scroll region. Under 48rem the result, lines, and plain tables drop their minimum width and tighten their padding; the result and plain tables also drop to data size.
 

@@ -79,3 +79,5 @@ delegated: 정적 HTML/CSS (빌드 도구 없음). GitHub Pages의 `mkhan91.gith
 - 동영상과 GIF는 정지 화면이 아니라 페이지 안에서 재생되게 한다. (사용자 요청) YouTube에 있는 영상은 플레이어를 넣고, 원본 파일이 있는 영상은 소리 없는 반복 재생으로 넣는다. 발 탐지 3개, 3D 자세 1개, 인물 분할 1개의 영상은 Canva 덱(23, 26, 34쪽)을 MP4로 내보내 해당 부분만 잘라 쓴다. Canva 내보내기 해상도(1080p)가 한계라 발 탐지 영상은 가로 506px이다.
 - 첫 화면의 그림 묶음은 네 장이다: 인물 분할, 발 탐지, Semantic Segmentation, 그리고 BTS 논문(arXiv:1907.10326) Figure 1의 예측 깊이 지도. (사용자 요청) 대학원 연구의 두 카드는 반반 그림을 쓴다: Monocular Depth Estimation은 왼쪽 RGB와 오른쪽 깊이 지도(같은 Figure 1 장면), Semantic Segmentation은 왼쪽 RGB와 오른쪽 분할 결과(같은 장면). (사용자 요청)
 - DEEPIXEL 경력 칸에는 DEEPIXEL의 코어 기술을 설명하는 YouTube Shorts 영상을 펼쳐 보는 형태로 둔다. (사용자 확인: GitHub 프로필의 Technical Video 1)
+- 개인 프로젝트에 "VQ-Font: 비정형 한글 손글씨 Few-Shot 폰트 생성"을 추가했다. (사용자 요청) 내용과 수치, 그림은 공개 저장소 github.com/MKHan91/VQ-Font-Irregular-Handwriting의 README와 실험 보고서에서만 가져온다. 기간, 역할, 팀 구성은 받은 것이 없어 적지 않는다. 학습 곡선 그림은 본문 수치와 바로 대응되지 않아 넣지 않았다.
+- 프로젝트 순서(개인 프로젝트): 석사 논문 멘토링 → VQ-Font 한글 손글씨.

@@ -470,7 +470,7 @@ var { font-style: italic; }
 .fig + .fig, .fig + p, p + .fig, ul + .fig, .fig + ul { margin-top: 1.25rem; }
 .pair > .fig, .results-3 > .fig, .flow > .fig { margin-top: 0; }
 
-.fig--zoom a { display: block; text-decoration: none; border-radius: 10px; }
+.fig--zoom > a, .fig--zoom .fig__pan > a { display: block; text-decoration: none; border-radius: 10px; }
 .fig--zoom a img { border: 1px solid var(--line); transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .fig--zoom a:hover img { border-color: var(--line-strong); box-shadow: var(--shadow-2); }
 .fig--scroll .fig__pan { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; }
@@ -543,6 +543,14 @@ tbody th { font-weight: 500; text-align: left; }
 .t-lines { min-width: 24rem; }
 .t-lines thead th, .t-lines tbody th { white-space: nowrap; }
 .t-lines thead td { background: var(--bg-soft); }
+
+.t-text { min-width: 44rem; }
+.t-text td { text-align: left; color: var(--ink-2); }
+.t-text td b { color: var(--ink); }
+.t-text tbody th { white-space: nowrap; }
+.t-text thead td { background: var(--bg-soft); }
+.vq-notes { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--ink-2); }
+.vq-notes b { color: var(--ink); }
 
 .t-plain { min-width: 25rem; font-size: 0.875rem; }
 .t-plain th, .t-plain td { padding: 0.7rem 0.5rem; white-space: nowrap; }
@@ -671,7 +679,8 @@ img.w-s, img.w-m { margin-inline: 0; }
   .fig--scroll-s .fig__pan img, .fig--scroll-s .strip { min-width: 34rem; }
   .pair--results { row-gap: 2.5rem; }
   .fig__pan::after,
-  .table-scroll:has(.t-spec)::after {
+  .table-scroll:has(.t-spec)::after,
+  .table-scroll:has(.t-text)::after {
     content: "옆으로 밀어서 전체 보기";
     display: block;
     position: sticky;

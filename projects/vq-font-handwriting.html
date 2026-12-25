@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VQ-Font: 비정형 한글 손글씨 Few-Shot 폰트 생성 | 한명규 Han Myungkyu</title>
+  <meta name="description" content="손글씨 78자만으로 한글 완성형 11,172자 전체를 같은 스타일로 생성하는 Few-Shot 폰트 생성 파이프라인. AAAI 2024 VQ-Font를 한글 손글씨/붓글씨 도메인으로 적응시키고 3단계 학습 전략으로 파인튜닝했다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VQ-Font: 비정형 한글 손글씨 Few-Shot 폰트 생성 | 한명규">
+  <meta property="og:url" content="https://mkhan91.github.io/projects/vq-font-handwriting.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4fd8'/%3E%3Cpath d='M8 22V10l8 8 8-8v12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/fonts/pretendard/pretendard.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body data-section="personal">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="mast">
+    <div class="wrap mast__in">
+      <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
+      <nav class="mast__nav" aria-label="주요 메뉴">
+        <a href="../index.html#career"><span class="mast__long">회사 </span>경력</a>
+        <a href="../index.html#research"><span class="mast__long">대학원 </span>연구</a>
+        <a href="../index.html#personal" aria-current="true">개인<span class="mast__long"> 프로젝트</span></a>
+        <a href="#contact">연락처</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <nav aria-label="현재 위치">
+        <ol class="crumbs">
+          <li><a href="../index.html">홈</a></li>
+          <li><a href="../index.html#personal">개인 프로젝트</a></li>
+          <li><a class="crumbs__sec" href="../index.html#personal">VQ-Font 한글 손글씨</a></li>
+        </ol>
+      </nav>
+
+      <header class="head">
+        <h1>VQ-Font: 비정형 한글 손글씨 Few-Shot 폰트 생성</h1>
+        <p class="head__lede">소수(K-shot)의 손글씨/붓글씨 참조 이미지만으로 <span class="hl-red">한글 11,172자 전체</span>를 동일한 스타일로 자동 생성하는 Few-Shot 한글 폰트 생성 모델 파인튜닝 프로젝트</p>
+      </header>
+
+      <div class="intro">
+        <dl class="facts">
+          <dt>간단 소개</dt>
+          <dd>AAAI 2024 VQ-Font를 기반으로, 획의 변형과 왜곡이 심한 <b>비정형 한글 손글씨/붓글씨</b>를 복원하는 Few-Shot 폰트 생성 파이프라인</dd>
+          <dt>기반 논문</dt>
+          <dd>
+            <p>VQ-Font: Few-Shot Font Generation with Structure-Aware Enhancement and Quantization (AAAI 2024)</p>
+            <p>원본은 한자(Chinese) 도메인이며, 이를 <b>한글(KOR) 손글씨/붓글씨 도메인</b>으로 적응(adaptation)·파인튜닝</p>
+          </dd>
+          <dt>기술 스택</dt>
+          <dd>Python, Pytorch, Docker</dd>
+          <dt>코드</dt>
+          <dd><a href="https://github.com/MKHan91/VQ-Font-Irregular-Handwriting">github.com/MKHan91/VQ-Font-Irregular-Handwriting</a></dd>
+        </dl>
+      </div>
+
+      <nav class="onpage" aria-label="이 페이지의 구성">
+        <a href="#problem-solution">Problem &amp; Solution</a>
+        <a href="#pipeline">3단계 학습 전략</a>
+        <a href="#data">데이터 구성</a>
+        <a href="#results">Results</a>
+        <a href="#limits">한계 및 개선 포인트</a>
+      </nav>
+
+      <section class="sec" id="problem-solution" aria-labelledby="ps-title">
+        <h2 id="ps-title">Problem &amp; Solution</h2>
+
+        <div class="ps">
+          <div class="ps__box ps__box--problem">
+            <h3 class="ps__label">현상 분석 및 문제 정의</h3>
+            <h4>도메인 문제</h4>
+            <ul class="ps__list">
+              <li>한글은 11,172자(완성형 기준)에 달하기 때문에, 새로운 손글씨/캘리그래피 스타일의 폰트 한 벌을 만들려면 <b>사람이 11,172자를 모두 써야 한다</b></li>
+              <li>사용자가 실제로 쓸 수 있는 양은 일반적으로 <b>수십~수백 자 수준</b> (본 프로젝트 reference는 78자)</li>
+            </ul>
+            <h4>기술적 난제</h4>
+            <ul class="ps__list">
+              <li><b>Few-Shot:</b> 참조 이미지가 매우 적음 (k-shot, 본 설정 kshot=3)</li>
+              <li><b>스타일 충실도 (Style Fidelity):</b> 붓글씨/손글씨는 획의 두께·곡률·먹 번짐 등 변화가 크며, 기존 GAN 기반 방식은 디테일 손실·획 왜곡·구성요소 누락이 빈번</li>
+              <li><b>구조 보존 (Content Consistency):</b> 스타일을 바꿔도 글자가 그 글자로 읽혀야 함 (초·중·종성 구조 보존)</li>
+              <li><b>도메인 갭 (Domain Gap):</b> 합성 글자와 실제 글자 사이의 분포 차이</li>
+            </ul>
+          </div>
+          <div class="ps__box ps__box--solution">
+            <h3 class="ps__label">솔루션</h3>
+            <h4>3단계 학습 전략 (Transfer Learning)</h4>
+            <ul class="ps__list">
+              <li>
+                <p><b>78자만으로 처음부터 학습하면</b></p>
+                <p>78자에는 한글 11,172자에 나타나는 모든 부품(초·중·종성 조합)이 포함되어 있지 않아, 본 적 없는 부품을 합성하는 일반화 능력을 학습할 수 없음. 극심한 overfitting, mode collapse</p>
+              </li>
+              <li>
+                <p><b>일반 학습만 하고 파인튜닝을 생략하면</b></p>
+                <p>"76종 평균적인 손글씨"는 잘 만들지만, 특정 사용자의 78자 스타일을 그대로 재현하지는 못함</p>
+              </li>
+              <li>
+                <p><b>일반 학습 + 파인튜닝 (현재 방식)</b></p>
+                <p>"한글이라는 글자 시스템 + 스타일 다양성"의 일반 지식을 먼저 학습하고, 그 위에 "특정 사용자 스타일"만 얇게 덧붙임. 적은 데이터로도 안정적·고품질 결과</p>
+              </li>
+            </ul>
+            <h4>참조에 없는 부품 글자 처리</h4>
+            <ul class="ps__list">
+              <li>무작위로 대체하지 않고 <b>"자모 유사도 기반" fallback</b>을 수행. 누락된 글자를 초성·중성·종성으로 분해하여, 보유 78자 중 일치하는 자모 개수(0~3개)가 가장 많은 글자를 골라 대신 사용</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="pipeline" aria-labelledby="pipeline-title">
+        <h2 id="pipeline-title">3단계 학습 전략</h2>
+        <p class="prose">모델 구조는 VQ-Font 원 논문(AAAI 2024)의 구성 요소를 그대로 가져와 한글 도메인에 적용했고, 본 프로젝트의 고유한 기여는 아래의 <b>3단계 학습 전략(Stage 0/1/2)</b>입니다.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="pipeline-title">
+          <table class="t-text">
+            <thead>
+              <tr><td></td><th scope="col">Stage 0<br>VQGAN 사전학습</th><th scope="col">Stage 1<br>일반 다중 폰트 본학습</th><th scope="col">Stage 2<br>타깃 도메인 파인튜닝</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">목적</th><td>한글 글자 이미지의 시각적 prior(획·부품 패턴)를 <b>1024개 토큰의 코드북</b>으로 압축</td><td>여러 한글 폰트로 <b>한글 글자 구조와 스타일 변형</b> 그 자체를 폭넓게 학습</td><td>일반 모델을 사용자가 제공한 <b>78자 손글씨 스타일</b>에 특화</td></tr>
+              <tr><th scope="row">데이터</th><td>76종 폰트로 렌더링한 한글 글자 이미지 (수십만 장)</td><td>스타일 폰트 <b>76종</b> (Uhbee 손글씨 67종 + 추가 일반/붓글씨 9종)</td><td>사용자 손글씨 <b>78자</b></td></tr>
+              <tr><th scope="row">iter</th><td>epoch 782</td><td>1,500,001</td><td>50,000</td></tr>
+              <tr><th scope="row">LR (G)</th><td>—</td><td>2e-4</td><td><b>2e-5</b> (Stage 1의 1/10, 사전학습 지식 보존)</td></tr>
+              <tr><th scope="row">gan_w / style_w</th><td>—</td><td>1.0 / 5.0</td><td><b>0.1</b> / 5.0</td></tr>
+              <tr><th scope="row">동결 영역</th><td>—</td><td>—</td><td>comp/content encoder, decoder layers ≥ 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub sub--gap">파인튜닝 특이사항</h3>
+        <dl class="method">
+          <dt>인코더 동결</dt>
+          <dd><p>component_encoder, content_encoder를 동결해 Stage 1에서 학습된 스타일/콘텐츠 인식 능력을 보존하고, 디코더 + Transformer만 미세 조정</p></dd>
+          <dt>VQGAN decoder 일부 unfreeze</dt>
+          <dd><p>decoder.layers.{0,1,2} 및 post_quant_conv만 학습을 허용해 새 도메인의 디테일을 표현</p></dd>
+          <dt>Latent augmentation</dt>
+          <dd><p>학습 시 스타일 latent에 σ=0.03 가우시안 노이즈 + L2 정규화를 적용해, 78자라는 적은 데이터에서 과적합을 완화</p></dd>
+        </dl>
+      </section>
+
+      <section class="sec" id="data" aria-labelledby="data-title">
+        <h2 id="data-title">데이터 구성</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>학습 데이터</h3>
+            <div>
+              <p><b>일반 학습 (Stage 0, Stage 1)</b></p>
+              <ul class="dots">
+                <li><b>Uhbee 손글씨 폰트:</b> <span class="num">67종</span></li>
+                <li><b>추가 일반/붓글씨 폰트:</b> <span class="num">9종</span></li>
+                <li><b>콘텐츠 폰트:</b> NanumBarunpenR (글자 골격 공급용, 스타일 학습 대상 아님)</li>
+              </ul>
+            </div>
+            <div>
+              <p><b>파인튜닝 (Stage 2)</b></p>
+              <ul class="dots">
+                <li><b>사용자 손글씨:</b> <span class="num">78자</span> (추론 시 reference로도 동일하게 사용)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <h3>추론 타깃</h3>
+            <p><b>한글 완성형:</b> <span class="num">11,172자</span></p>
+            <div>
+              <p><b>78자 reference의 자모 커버리지</b></p>
+              <ul class="dots">
+                <li><b>초성:</b> <span class="num">19/19</span></li>
+                <li><b>중성:</b> <span class="num">21/21</span></li>
+                <li><b>종성:</b> <span class="num">19/27</span> (8 결손)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div class="pair pair--results">
+          <div>
+            <h3 class="sub">정량적 평가</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="정량적 평가 표">
+              <table class="t-lines">
+                <tbody>
+                  <tr><th scope="row">추론 결과</th><td><b>11,172 / 11,172 (100%)</b><br>한글 음절 생성 성공</td></tr>
+                  <tr><th scope="row">파인튜닝 손실</th><td>1.033 → <b>0.325</b></td></tr>
+                  <tr><th scope="row">참조 78자 PSNR</th><td><b>19.83 dB</b></td></tr>
+                  <tr><th scope="row">참조 78자 SSIM</th><td><b>0.852</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="dots prose vq-notes">
+              <li>참조 78자가 초성 19/19, 중성 21/21을 모두 포함하므로, 결손은 <b>종성 8개</b>에서만 발생. 11,172자 중 28.6%가 "결손 자모 = 1" 그룹</li>
+              <li>결손 자모가 없는 그룹(7,980자)과 있는 그룹(3,192자)의 잉크 비율·글자 영역 지표 평균이 거의 동일. <b>참조에 없는 종성을 합성할 때도 굵기·면적이 일관</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">정성적 평가</h3>
+            <figure class="fig fig--zoom">
+              <a href="../assets/img/vqfont/comparison.webp"><img src="../assets/img/vqfont/comparison.webp" width="1200" height="1343" loading="lazy" alt="글자 일곱 개(가, 각, 꽃, 울, 행, 헐, 훿)의 비교 표. 왼쪽부터 콘텐츠 폰트 글자, 참조 손글씨 세 장, 생성 결과, 정답(GT). 생성 결과가 참조 손글씨의 붓 획 스타일을 따르고, 정답이 있는 글자는 정답과 비슷하다."></a>
+              <figcaption>저자 선정 예시. 왼쪽부터 Content, Ref ×3, <b>Generated</b>, GT (참조 78자에 없는 글자는 GT 없음)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3 class="sub sub--gap">생성 결과 시트</h3>
+        <figure class="fig fig--zoom fig--scroll">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="생성 결과 시트 그림">
+            <a href="../assets/img/vqfont/sheet.webp"><img src="../assets/img/vqfont/sheet.webp" width="1084" height="740" loading="lazy" alt="생성한 한글 글자를 격자로 늘어놓은 시트. 가, 각, 간부터 시작해 붓글씨 스타일의 글자 180자가 10줄로 놓여 있고, 글자마다 아래에 해당 음절이 작게 적혀 있다."></a>
+          </div>
+          <figcaption>KS X 1001 (2,350자) 생성 결과의 일부. 전체 시트와 무작위 비교 표는 <a href="https://github.com/MKHan91/VQ-Font-Irregular-Handwriting/tree/main/report">저장소의 실험 보고서</a>에 있습니다.</figcaption>
+        </figure>
+      </section>
+
+      <section class="sec" id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">한계 및 개선 포인트</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="limits-title">
+          <table class="t-text">
+            <thead>
+              <tr><th scope="col">한계</th><th scope="col">원인</th><th scope="col">권장 대응</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">일부 글자 품질 편차</th><td>reference 78자로 한글 부품 커버리지가 불완전</td><td>참조 이미지를 <b>200~300자</b>로 확대 (자모 분포 균형 고려)</td></tr>
+              <tr><th scope="row">붓글씨 획 변형 학습 부족</th><td>iter=50,000은 붓글씨 도메인에 부족할 수 있음</td><td>iter≥100,000 권장</td></tr>
+              <tr><th scope="row">인코더 동결로 부품 학습 한계</th><td>component_encoder 완전 동결로 새로운 획 패턴 학습 불가</td><td>매우 작은 LR(1e-6)로 부분 해제 시도</td></tr>
+              <tr><th scope="row">추론 시 디테일 뭉개짐</th><td>다중 참조 latent를 단순 평균화 (reduction='mean')</td><td>가중 평균 / attention 기반 융합 검토</td></tr>
+              <tr><th scope="row">Catastrophic forgetting 가능성</th><td>78자에 강하게 fitting 시 Stage 1에서 학습한 일반 구조 지식 손실</td><td>Stage 1 데이터 일부를 섞어 학습 (rehearsal)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="다른 프로젝트">
+        <a class="prev" href="thesis-mentoring.html"><span>이전</span><b>석사 논문 멘토링</b></a>
+        <a class="next" href="../index.html"><span>다음</span><b>홈</b></a>
+      </nav>
+
+    </div>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap foot__in">
+      <p>한명규 Han Myungkyu · <a href="mailto:audrbz@naver.com">audrbz@naver.com</a> · <a href="https://github.com/MKHan91">github.com/MKHan91</a></p>
+      <p><a href="#main">맨 위로</a></p>
+    </div>
+  </footer>
+</body>
+</html>
