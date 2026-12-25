@@ -174,9 +174,49 @@
             </ul>
           </li>
         </ul>
-        <figure class="fig fig--zoom fig--scroll">
+        <figure class="fig fig--scroll">
           <div class="fig__pan" tabindex="0" role="group" aria-label="irbNext 모듈 그림">
-            <a href="../assets/img/portrait/irbnext.webp"><img src="../assets/img/portrait/irbnext.webp" width="2601" height="437" loading="lazy" alt="irbNext 모듈. Input이 Channel Reduction, Asymmetric Kernel Depthwise Block, Feature Merge Block, Channel Expansion, Feature Correlation block, Feature Projection, Layer Scale을 차례로 지나고, 입력과 더해져 Output이 된다."></a>
+            <svg class="diagram" viewBox="0 0 1140 200" role="img" aria-labelledby="irb-title irb-desc">
+              <title id="irb-title">irbNext 모듈</title>
+              <desc id="irb-desc">Input이 Channel Reduction, Asymmetric Kernel Depthwise Block, Feature Merge Block, Channel Expansion, Feature Correlation block, Feature Projection, Layer Scale을 차례로 지나고, 입력과 더해져 Output이 된다.</desc>
+              <defs>
+                <marker id="irb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker>
+              </defs>
+              <g class="diagram__soft">
+                <rect x="196" y="26" width="158" height="104" rx="10"/>
+                <rect x="376" y="38" width="112" height="80" rx="10"/>
+                <rect x="632" y="26" width="112" height="104" rx="10"/>
+              </g>
+              <g class="diagram__box">
+                <rect x="72" y="38" width="104" height="80" rx="10"/>
+                <rect x="510" y="38" width="100" height="80" rx="10"/>
+                <rect x="766" y="38" width="118" height="80" rx="10"/>
+                <circle cx="1034" cy="78" r="13"/>
+              </g>
+              <g class="diagram__line" marker-end="url(#irb-arrow)">
+                <path d="M44 78H70"/>
+                <path d="M176 78h18"/>
+                <path d="M354 78h20"/>
+                <path d="M488 78h20"/>
+                <path d="M610 78h20"/>
+                <path d="M744 78h20"/>
+                <path d="M884 78h135"/>
+                <path d="M1047 78h24"/>
+                <path d="M50 78v82a14 14 0 0 0 14 14h956a14 14 0 0 0 14-14V93"/>
+              </g>
+              <g class="diagram__text" text-anchor="middle">
+                <text x="22" y="83">Input</text>
+                <text x="124" y="73">Channel<tspan x="124" dy="20">Reduction</tspan></text>
+                <text x="275" y="63">Asymmetric Kernel<tspan x="275" dy="20">Depthwise</tspan><tspan x="275" dy="20">Block</tspan></text>
+                <text x="432" y="73">Feature Merge<tspan x="432" dy="20">Block</tspan></text>
+                <text x="560" y="73">Channel<tspan x="560" dy="20">Expansion</tspan></text>
+                <text x="688" y="63">Feature<tspan x="688" dy="20">Correlation</tspan><tspan x="688" dy="20">block</tspan></text>
+                <text x="825" y="73">Feature<tspan x="825" dy="20">Projection</tspan></text>
+                <text x="950" y="68">Layer Scale</text>
+                <text x="1034" y="83">+</text>
+                <text x="1104" y="83">Output</text>
+              </g>
+            </svg>
           </div>
         </figure>
       </section>
@@ -184,9 +224,9 @@
       <section class="sec" id="results" aria-labelledby="results-title">
         <h2 id="results-title">Results</h2>
 
-        <div class="table-scroll" tabindex="0" role="region" aria-label="추론 속도 표">
+        <h3 class="sub" id="speed-title">정량적 평가 - 추론 속도</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="speed-title">
           <table class="t-spec">
-            <caption>정량적 평가 - 추론 속도</caption>
             <thead>
               <tr>
                 <th scope="col">Phone Model</th><th scope="col">Year of release</th><th scope="col">CPU Name</th><th scope="col">CPU Freq [MHz]</th><th scope="col">Cores</th><th scope="col">Tier</th>
@@ -202,9 +242,9 @@
           </table>
         </div>
 
-        <div class="table-scroll table-gap" tabindex="0" role="region" aria-label="벤치마크 정확도 표">
+        <h3 class="sub sub--gap" id="acc-title">정량적 평가 - Benchmark 정확도</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="acc-title">
           <table class="t-spec">
-            <caption>정량적 평가 - Benchmark 정확도</caption>
             <thead>
               <tr>
                 <th scope="col" rowspan="2">Model</th>
@@ -251,8 +291,10 @@
           </div>
         </div>
 
-        <figure class="fig fig--zoom fig--still">
-          <a href="../assets/img/portrait/video-still.webp"><img src="../assets/img/portrait/video-still.webp" width="2601" height="944" loading="lazy" alt="계단 앞에 선 사람의 영상 한 장면. 왼쪽부터 RGB 원본, 후처리 없는 추론 마스크(Inference, No Post-processing), 원본에 겹친 Overlay"></a>
+        <figure class="fig fig--zoom fig--scroll fig--scroll-s fig--still">
+          <div class="fig__pan" tabindex="0" role="group" aria-label="영상 장면 비교 그림">
+            <a href="../assets/img/portrait/video-still.webp"><img src="../assets/img/portrait/video-still.webp" width="2601" height="944" loading="lazy" alt="계단 앞에 선 사람의 영상 한 장면. 왼쪽부터 RGB 원본, 후처리 없는 추론 마스크(Inference, No Post-processing), 원본에 겹친 Overlay"></a>
+          </div>
         </figure>
       </section>
 

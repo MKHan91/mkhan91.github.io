@@ -21,7 +21,7 @@
     <div class="wrap mast__in">
       <a class="mast__name" href="../index.html"><b>한명규</b><span>Han Myungkyu</span></a>
       <nav class="mast__nav" aria-label="주요 메뉴">
-        <a href="../index.html#contents" aria-current="true">목차</a>
+        <a href="../index.html#contents">목차</a>
         <a href="../index.html#research">대학원 연구</a>
         <a href="../index.html#career">회사 경력</a>
         <a href="#contact">연락처</a>
@@ -80,7 +80,7 @@
 
         <section class="sec" id="numbers" aria-labelledby="numbers-title">
           <h2 id="numbers-title">핵심 성과 비교</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="핵심 성과 비교 표">
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="numbers-title">
             <table class="t-plain">
               <thead>
                 <tr><th scope="col">지표</th><th scope="col">Lite-Mono (CVPR23)</th><th scope="col">Proposed</th><th scope="col">개선율</th></tr>
@@ -94,9 +94,9 @@
             </table>
           </div>
 
-          <div class="table-scroll table-gap" tabindex="0" role="region" aria-label="전력 모드별 추론 속도 표">
+          <h3 class="sub sub--gap" id="power-title">전력 모드별 추론 속도 (Jetson Orin Nano 8GB)</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="power-title">
             <table class="t-plain">
-              <caption>전력 모드별 추론 속도 (Jetson Orin Nano 8GB)</caption>
               <thead>
                 <tr><th scope="col">전력 모드</th><th scope="col">Lite-Mono (CVPR23)</th><th scope="col">Proposed</th><th scope="col">속도 향상</th></tr>
               </thead>

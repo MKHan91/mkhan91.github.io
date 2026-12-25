@@ -104,8 +104,10 @@
             <ul class="dots dots--accent">
               <li>Image Plane 좌표 (Homogeneous), Intrinsic Matrix (K) → 3D Ray</li>
             </ul>
-            <figure class="fig fig--left">
-              <img src="../assets/img/mde/sne-formulas.webp" width="2052" height="690" loading="lazy" alt="수식 세 개. x = (u − cx) / fx, y = (v − cy) / fy. d_pixel = √(x² + y² + 1): 점과 평면 사이의 거리 추정 → 법선 벡터 추정 가능. d_real = |Ax + By + Cz + D| / √(A² + B² + C²): 평면의 계수를 딥러닝 모델로 구하자.">
+            <figure class="fig fig--left fig--zoom fig--scroll fig--scroll-s">
+              <div class="fig__pan" tabindex="0" role="group" aria-label="수식 그림">
+                <a href="../assets/img/mde/sne-formulas.webp"><img src="../assets/img/mde/sne-formulas.webp" width="2052" height="690" loading="lazy" alt="수식 세 개. x = (u − cx) / fx, y = (v − cy) / fy. d_pixel = √(x² + y² + 1): 점과 평면 사이의 거리 추정 → 법선 벡터 추정 가능. d_real = |Ax + By + Cz + D| / √(A² + B² + C²): 평면의 계수를 딥러닝 모델로 구하자."></a>
+              </div>
             </figure>
           </div>
         </div>
@@ -132,11 +134,11 @@
 
       <section class="sec" id="architecture" aria-labelledby="arch-title">
         <h2 id="arch-title">제안된 아키텍처 설명</h2>
-        <div class="pair">
-          <div>
-            <figure class="fig fig--zoom">
+        <div class="pair pair--arch">
+          <figure class="fig fig--zoom">
               <a href="../assets/img/mde/architecture.webp"><img src="../assets/img/mde/architecture.webp" width="2172" height="1254" loading="lazy" alt="전체 네트워크 구조. 입력 영상이 Dense Feature Extractor와 ASPP를 거친 뒤, 디코더의 각 단계에서 Local Planar Guidance 층(lpg8x8, lpg4x4, lpg2x2)과 1x1 Reduction이 서로 다른 스케일의 깊이 지도를 만들고, 이들을 합쳐 최종 깊이를 예측한다."></a>
             </figure>
+          <div>
             <h3 class="sub">Novelty</h3>
             <ul class="dots">
               <li><b>LPG (Local Planar Guidance) 모듈</b><br><b>명시적 (explicit)</b>으로 모델에게 <b>기하학적 가이드</b>를 제시하도록 모델링</li>
@@ -149,10 +151,10 @@
               </li>
             </ul>
           </div>
-          <div>
-            <figure class="fig">
+          <figure class="fig">
               <img src="../assets/img/mde/lpg-layer.webp" width="1278" height="1038" loading="lazy" class="w-m" alt="LPG 층 내부 구조. H/k 크기 입력이 1x1 reduction을 지나 1·2번째 채널은 Equation 2, 3번째 채널은 Sigmoid로 들어가고, 두 결과를 곱해 얻은 n1~n4가 Equation 1을 거쳐 H 크기로 출력된다.">
             </figure>
+          <div>
             <h3 class="sub">LPG Layer</h3>
             <ul class="dots">
               <li>Input: Feature map</li>
@@ -217,9 +219,9 @@
       <section class="sec" id="results" aria-labelledby="results-title">
         <h2 id="results-title">Results</h2>
 
-        <div class="table-scroll" tabindex="0" role="region" aria-label="정량적 평가 표">
+        <h3 class="sub" id="quant-title">정량적 평가: 숫자가 낮을 수록 좋은 성능</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="quant-title">
           <table class="t-navy">
-            <caption>정량적 평가: 숫자가 낮을 수록 좋은 성능</caption>
             <thead>
               <tr><th scope="col">Method</th><th scope="col">SILog</th><th scope="col">sqErrorRel (%)</th><th scope="col">absErrorRel (%)</th><th scope="col">iRMSE (1/km)</th></tr>
             </thead>
