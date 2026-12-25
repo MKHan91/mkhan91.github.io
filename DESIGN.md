@@ -1,164 +1,240 @@
 ---
 name: Han Myungkyu Portfolio
-description: A Canva presentation deck re-set as a Korean-first reading site, on cream paper with three section inks.
+description: A Korean-first engineer portfolio at a product-site finish, on a white ground with slate ink and one blue accent.
 colors:
-  paper: "#fdfbf5"
-  ink: "#161616"
-  ink-2: "#3a3a38"
-  muted: "#5d6470"
-  rule: "#e3ddd0"
-  green: "#006635"
-  violet: "#5e17eb"
-  orange: "#ff8438"
-  orange-ink: "#a84d10"
-  red: "#cf1322"
-  navy: "#002060"
-  blue: "#2a49cf"
+  bg: "#ffffff"
+  bg-soft: "#f6f8fb"
+  ink: "#0b1324"
+  ink-2: "#3a4457"
+  muted: "#5a6475"
+  line: "#e3e7ee"
+  line-strong: "#cdd4df"
+  accent: "#1f4fd8"
+  accent-ink: "#173cab"
+  accent-soft: "#edf2fe"
+  accent-line: "#d6e1fb"
+  warn: "#a8440b"
+  warn-soft: "#fffaf4"
+  warn-line: "#f3dcc4"
+  good: "#05683f"
+  good-soft: "#f5fcf8"
+  good-line: "#cbe8d9"
   blue-deep: "#1800ad"
-  gold: "#7d5700"
-  deepixel: "#132949"
-  card: "#fbf5f2"
-  card-line: "#e8ddf4"
-  problem: "#fdebdd"
-  problem-line: "#f1d6c2"
-  problem-ink: "#a84d10"
-  solution: "#edf6e1"
-  solution-line: "#d3e5cb"
-  pill: "#e7e3df"
-  white: "#fff"
-  grid: "#cfcac4"
-  lavender: "#f3e7f3"
-  th-pink: "#e9d0db"
-  th-green: "#d9ead3"
-  th-peach: "#fbe4cc"
+  red: "#c4141f"
+  hero-wash: "#e6eeff" # literal: radial wash behind the home hero
+  cta-top: "#f4f7ff" # literal: top stop of the contact panel gradient
+  cta-bottom: "#e9f0ff" # literal: bottom stop of the contact panel gradient
+  good-head: "#eafaf1" # literal: target header group in the spec table
 typography:
   hero:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
-    fontSize: "3.75rem" # upper bound of clamp(2.5rem, 1.6rem + 4vw, 3.75rem); the closing "Thank You" only
-    fontWeight: 500
-    lineHeight: 1.15
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "3.75rem" # upper bound of clamp(2.25rem, 1.3rem + 3.6vw, 3.75rem)
+    fontWeight: 750
+    lineHeight: 1.18
+    letterSpacing: "-0.038em"
+  hero-compact:
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "2.25rem" # lower bound of the hero clamp, reached on phones
+    fontWeight: 750
+    lineHeight: 1.18
+    letterSpacing: "-0.038em"
   display:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
-    fontSize: "2.5rem" # upper bound of clamp(1.875rem, 1.3rem + 2.4vw, 2.5rem)
-    fontWeight: 500
-    lineHeight: 1.35
-    letterSpacing: "-0.01em"
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "2.75rem" # upper bound of clamp(2rem, 1.3rem + 3vw, 2.75rem)
+    fontWeight: 750
+    lineHeight: 1.2
+    letterSpacing: "-0.034em"
+  display-compact:
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "2rem" # lower bound of the display clamp, reached on phones
+    fontWeight: 750
+    lineHeight: 1.2
+    letterSpacing: "-0.034em"
   headline:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
-    fontSize: "1.875rem" # upper bound of clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem)
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "2rem" # upper bound of clamp(1.625rem, 1.3rem + 1.3vw, 2rem)
     fontWeight: 700
-    lineHeight: 1.35
+    lineHeight: 1.3
+    letterSpacing: "-0.028em"
   headline-compact:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
-    fontSize: "1.5rem" # lower bound of the headline clamp, reached on phones
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "1.625rem" # lower bound of the headline clamp, reached on phones
     fontWeight: 700
-    lineHeight: 1.35
+    lineHeight: 1.3
+    letterSpacing: "-0.028em"
   title:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
     fontSize: "1.375rem"
     fontWeight: 700
-    lineHeight: 1.35
+    lineHeight: 1.3
+    letterSpacing: "-0.022em"
+  lead:
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.7
   body:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
     fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.8
+    lineHeight: 1.75
   label:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
     fontSize: "0.9375rem"
     fontWeight: 400
+    lineHeight: 1.6
   caption:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.55
   data:
-    fontFamily: '"Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
-    fontSize: "0.8125rem" # dense table cells and the smallest notes
+    fontFamily: '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "0.8125rem" # the floor: spec table, chips, the smallest captions
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  thumb: "3px"
-  frame: "6px"
+  focus: "4px"
+  thumb: "6px"
+  control: "8px"
+  radius-s: "10px"
   radius: "14px"
-  portrait: "1.75rem"
+  panel: "22px"
   pill: "999px"
 spacing:
-  gutter: "3rem" # upper bound of clamp(1.25rem, 4vw, 3rem)
-  wrap: "72rem"
-  mast-h: "3.5rem"
-  section: "6rem" # upper bound of clamp(3.5rem, 8vw, 6rem)
-  box-pad: "1.75rem" # upper bound of clamp(1.25rem, 2.6vw, 1.75rem)
-  grid-gap: "2rem" # upper bound of clamp(1rem, 2.5vw, 2rem)
+  gutter: "2.5rem" # upper bound of clamp(1.25rem, 4vw, 2.5rem)
+  wrap: "70rem"
+  mast-h: "3.75rem"
+  section: "6rem" # recurring literal, upper bound of clamp(3.5rem, 8vw, 6rem)
+  box-pad: "1.75rem" # recurring literal, upper bound of clamp(1.25rem, 2.6vw, 1.75rem)
+  grid-gap: "1.5rem" # recurring literal, upper bound of clamp(1rem, 2.5vw, 1.5rem)
 components:
   masthead:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
     typography: "{typography.label}"
     height: "{spacing.mast-h}"
-  progress-rule:
-    backgroundColor: "{colors.ink}"
-    height: "2px"
-  progress-rule-research:
-    backgroundColor: "{colors.green}"
-  progress-rule-work:
-    backgroundColor: "{colors.violet}"
-  progress-rule-personal:
-    backgroundColor: "{colors.orange}"
-  breadcrumb:
-    textColor: "{colors.muted}"
+  nav-link:
+    textColor: "{colors.ink-2}"
     typography: "{typography.label}"
-  fact-list:
+    rounded: "{rounded.control}"
+    padding: "0.4rem 0.7rem"
+  nav-link-hover:
+    backgroundColor: "{colors.bg-soft}"
     textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    width: "9.5rem"
+  nav-link-current:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent}"
+  progress-rule:
+    backgroundColor: "{colors.accent}"
+    height: "2px"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.radius-s}"
+    padding: "0.7rem 1.15rem"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-ink}"
+  button-ghost:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.radius-s}"
+    padding: "0.7rem 1.15rem"
+  button-ghost-hover:
+    backgroundColor: "{colors.bg-soft}"
+  chip:
+    backgroundColor: "{colors.bg-soft}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.pill}"
+    padding: "0.15rem 0.6rem"
+  chip-accent:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+  pill-link:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "0.35rem 0.85rem"
+  pill-link-hover:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+  stats-strip:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.radius}"
+    padding: "1.4rem 1.6rem 1.5rem"
+  project-card:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.radius}"
+    padding: "1.2rem 1.35rem 1.4rem"
   card:
-    backgroundColor: "{colors.card}"
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
     rounded: "{rounded.radius}"
     padding: "{spacing.box-pad}"
   card-problem:
-    backgroundColor: "{colors.problem}"
+    backgroundColor: "{colors.warn-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.radius}"
     padding: "{spacing.box-pad}"
   card-solution:
-    backgroundColor: "{colors.solution}"
+    backgroundColor: "{colors.good-soft}"
     textColor: "{colors.ink}"
     rounded: "{rounded.radius}"
     padding: "{spacing.box-pad}"
-  pill:
-    backgroundColor: "{colors.pill}"
+  fact-list:
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    padding: "0.2rem 0.9rem"
-  pill-blue:
-    textColor: "{colors.blue}"
-  pill-gold:
-    textColor: "{colors.gold}"
-  table-result-head:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.white}"
-    padding: "0.7rem 0.9rem"
-  table-result-best:
-    textColor: "{colors.red}"
-  table-spec-head:
-    backgroundColor: "{colors.th-pink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.radius}"
+    padding: "0.25rem 1.5rem"
+  table:
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
-    padding: "0.8rem 0.5rem"
-  table-spec-head-target:
-    backgroundColor: "{colors.th-green}"
-  table-spec-head-measured:
-    backgroundColor: "{colors.th-peach}"
-  figure-caption:
+    typography: "{typography.label}"
+    rounded: "{rounded.radius}"
+    padding: "0.8rem 0.9rem"
+  table-head:
+    backgroundColor: "{colors.bg-soft}"
     textColor: "{colors.ink-2}"
     typography: "{typography.caption}"
-  pager:
+  table-row-ours:
+    backgroundColor: "{colors.accent-soft}"
+  table-best:
+    textColor: "{colors.accent}"
+  table-gain:
+    textColor: "{colors.good}"
+  table-spec:
+    typography: "{typography.data}"
+    padding: "0.8rem 0.5rem"
+  table-spec-head-target:
+    backgroundColor: "{colors.good-head}"
+    textColor: "{colors.good}"
+  table-spec-head-measured:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-ink}"
+  breadcrumb:
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+  figure-caption:
+    textColor: "{colors.muted}"
+    typography: "{typography.caption}"
+  pager-link:
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
+    rounded: "{rounded.radius}"
+    padding: "1.1rem 1.35rem"
+  cta-panel:
+    backgroundColor: "{colors.cta-top}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "4rem" # upper bound of clamp(2rem, 6vw, 4rem)
   skip-link:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.frame}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.control}"
     padding: "0.5rem 1rem"
 ---
 
@@ -166,165 +242,182 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Deck, Re-set as a Document"**
+**Creative North Star: "The Familiar Form, Finished"**
 
-The site is the owner's 38-slide Canva deck taken out of its 16:9 frames and re-set as a home page plus six project documents. Every visual decision is inherited from that deck: a cream paper ground, near-black Noto Sans KR, three section inks for wayfinding, lavender-bordered data cards, a peach problem card beside a mint solution card, underlined field labels, and navy-headed result tables with the best scores in red. The web adds only what a document needs and a slide does not: a masthead, a breadcrumb, an on-page index, a pager, and a reading-progress rule.
+The site is the category-standard engineer portfolio, played straight: a claim and a results strip, a five-step process, a grid of project cards, a timeline, a contact panel, and six project pages that share one skeleton. Nothing in the form is new. The effort goes into finish, measured against product sites such as Stripe and Linear: one typeface, one accent, hairline borders, soft layered shadows, and quiet motion.
 
-The mode is Read, and the copy is Korean first. Text is set for long reading (17px at line-height 1.8, lines breaking between words, never inside them), and proof comes from the deck's own evidence: HTML tables for numbers, raster crops for architecture diagrams and result images. Surfaces are flat fills held by hairlines; one soft shadow sits under the three card kinds and nowhere else.
+The ground is white and the ink is a near-black slate. Every neutral leans toward the accent's blue, so borders, muted text, and shadows read as one family. Surfaces are white cards held by a 1px hairline and a barely visible shadow, and they lift only under the pointer. Colour and depth stay quiet so that the evidence (tables, architecture diagrams, result images) carries each page. The only colours besides blue are semantic: a faint orange tint for a problem and a faint green tint for its solution.
 
-The system refuses the engineer-portfolio default of a dark hero over a grid of identical project tiles, and it never shrinks a slide to fit a screen. It departs from the deck in three places only, each for WCAG AA contrast on the paper: orange text uses the darker orange ink, emphasis red is a deeper red than the deck's pure red, and muted gray is a contrast-safe slate. The direction contract records a marginally different cream and the bright orange as the personal-project ink; the shipped values in the frontmatter are canonical.
+The system refuses the dark, neon, terminal-styled developer portfolio, decoration that buries the content, and heavy motion. It also replaces the earlier slide-deck look (cream paper, three section inks) in full; nothing from that palette or its type remains.
 
 **Key Characteristics:**
-- Cream paper, near-black ink, one type family in three weights.
-- One section ink per page: green for graduate research, violet for company work, orange for personal projects.
-- Problem and solution always side by side: peach on the left, mint on the right.
-- Numbers in real tables with tabular figures; diagrams as raster crops with Korean alt text.
-- Flat surfaces, 1px rules, one soft card shadow, no gradients or blur.
-- No buttons or forms: every interactive element is a link, a focusable scroll region, or a disclosure.
+- White ground, slate ink, one blue accent; orange and green are semantic only, as the problem and solution pair and as gains in tables.
+- One self-hosted variable typeface, Pretendard Variable, in six weights from 400 to 750.
+- 1px hairlines, 14px corners, and two soft shadows: one at rest, one on hover.
+- Pill chips and pill links beside 10px-cornered buttons.
+- A sticky translucent masthead with a scroll-linked progress rule.
+- Motion is one staggered entrance on the home hero plus short hover transitions, all removed under reduced motion.
 
 ## Colors
 
-A warm paper palette where color is wayfinding first and emphasis second. Token names are the custom properties in `:root` of `assets/css/site.css` (`paper` is `--paper`).
+A cool white-and-slate palette with a single blue accent and two faint status tints. Token names are the custom properties in `:root` of `assets/css/site.css` (`bg` is `--bg`). The four entries marked literal are written straight into a rule and have no custom property.
 
 ### Primary
-- **Company Violet** (`violet`, #5e17eb): section ink for company work pages (`data-section="work"`); also the highlight ink in the home positioning statement.
-- **Research Green** (`green`, #006635): section ink for graduate research pages (`data-section="research"`); also the label ink of every solution card and the gain figures in the spec table.
-- **Personal Orange Ink** (`orange-ink`, #a84d10): section ink as text for personal project pages (`data-section="personal"`). `problem-ink` carries the same value for the problem card label.
-- **Personal Orange Mark** (`orange`, #ff8438): the deck's bright orange, kept for non-text marks only (progress rule, list dots).
+- **Signal Blue** (`accent`, #1f4fd8): primary button fill, link hover, the current masthead link, the focus ring, the progress rule, step markers and numerals, statement dots, the key figure in a project card, the best score in a table.
+- **Deep Signal Blue** (`accent-ink`, #173cab): primary button hover, text on blue tints (accent chip, hovered pill link, measured header group), and small accent text links (the "more" line on a card, step links, the last breadcrumb item, disclosure summaries).
+- **Blue Tint** (`accent-soft`, #edf2fe): accent chip, current masthead link, hovered pill links, the "ours" row in a result table, backing blocks in the drawn diagram.
+- **Blue Hairline** (`accent-line`, #d6e1fb): border of the accent chip and the contact panel, underline of step links, text selection.
+- **Hero Wash** (`hero-wash`, #e6eeff, literal): a radial wash behind the home hero, 58rem by 26rem, anchored top right and fading to transparent at 62%.
+- **Contact Panel Top and Bottom** (`cta-top` #f4f7ff, `cta-bottom` #e9f0ff, literals): the vertical gradient that fills the contact panel.
 
 ### Secondary
-- **Result Red** (`red`, #cf1322): the deck's emphasis ink. Best score in a result table, measured columns in the spec table, the one key phrase in a project lede.
-- **Table Navy** (`navy`, #002060): header row of the result table, with `white` text.
-- **Wordmark Blue** (`blue`, #2a49cf), **Wordmark Gold** (`gold`, #7d5700) and **Wordmark Navy** (`deepixel`, #132949): company-name accents on the home career cards; blue and gold also set the matching pill text.
-- **Overlay Blue** (`blue-deep`, #1800ad): legend text matching the right-foot overlay in the result images; the left foot uses `red`.
+- **Problem Orange** (`warn`, #a8440b) on **Problem Tint** (`warn-soft`, #fffaf4) with **Problem Hairline** (`warn-line`, #f3dcc4): label, fill, and border of a problem card.
+- **Solution Green** (`good`, #05683f) on **Solution Tint** (`good-soft`, #f5fcf8) with **Solution Hairline** (`good-line`, #cbe8d9): label, fill, and border of a solution card. The green ink also sets gain figures in tables.
+- **Target Header Green** (`good-head`, #eafaf1, literal): fill of the target header group in the spec table, with `good` text.
 
 ### Tertiary
-- **Card Blush** (`card`, #fbf5f2) with **Lavender Line** (`card-line`, #e8ddf4): data card fill and its 2px border.
-- **Problem Peach** (`problem`, #fdebdd) with **Peach Line** (`problem-line`, #f1d6c2): problem card.
-- **Solution Mint** (`solution`, #edf6e1) with **Mint Line** (`solution-line`, #d3e5cb): solution card.
-- **Header Pink / Green / Peach** (`th-pink` #e9d0db, `th-green` #d9ead3, `th-peach` #fbe4cc): spec table header groups for device facts, targets, and measured results.
-- **Pill Stone** (`pill`, #e7e3df): domain pill on career cards.
-- **Diagram Lavender** (`lavender`, #f3e7f3): backing blocks in the drawn diagram.
+- **Overlay Blue** (`blue-deep`, #1800ad) and **Overlay Red** (`red`, #c4141f): legend text that names the right-foot and left-foot overlays drawn inside the result images. They are used for those legends and nothing else.
 
 ### Neutral
-- **Cream Paper** (`paper`, #fdfbf5): page ground; the masthead uses it at 94% opacity.
-- **Ink** (`ink`, #161616): body text, table grid lines, the home page accent.
-- **Soft Ink** (`ink-2`, #3a3a38): figure captions, footer, on-page index, secondary list items.
-- **Muted Slate** (`muted`, #5d6470): breadcrumb, notes, card ordinals, pager direction labels.
-- **Paper Rule** (`rule`, #e3ddd0): 1px hairlines under the masthead and around the on-page index, pager, and footer.
-- **White** (`white`, #fff): table ground, navy header text, diagram boxes.
-- **Table Grid** (`grid`, #cfcac4): cell lines of the spec table.
+- **White** (`bg`, #ffffff): page ground, cards, tables, primary button text. The masthead uses it at 86% opacity.
+- **Soft Ground** (`bg-soft`, #f6f8fb): the full-width band, chip fill, table header rows, thumbnail backing, the meta box in a project head, hover fill for masthead links and ghost buttons.
+- **Slate Ink** (`ink`, #0b1324): headings and body text, diagram strokes, the skip link fill, and the shadow colour at 4% to 22% alpha.
+- **Soft Ink** (`ink-2`, #3a4457): ledes, secondary paragraphs, masthead links, chip text, table header text.
+- **Muted Slate** (`muted`, #5a6475): fact and stat labels, dates, breadcrumbs, figure captions, notes, the footer.
+- **Hairline** (`line`, #e3e7ee): every 1px border and divider.
+- **Strong Hairline** (`line-strong`, #cdd4df): ghost button and timeline pill borders, link underlines, hovered card borders, the step connector, breadcrumb slashes.
 
 ### Named Rules
-**The Section Ink Rule.** A page has one section ink. `body[data-section]` sets `--accent`, and that single ink colors the section headings, the current masthead link, the last breadcrumb item, link hover and underline, the focus ring, the text selection, and the progress rule. The home page is the only place the three inks meet as wayfinding, each scoped to its own block with `sec--green`, `sec--violet`, or `sec--orange`. Problem and solution labels are the one fixed exception: they keep orange ink and green on every page, whatever the section.
+**The One Accent Rule.** Blue is the only accent. Everything interactive or emphasised resolves to `accent` or `accent-ink`, and pages do not take a colour of their own.
 
-**The Two Oranges Rule.** Bright orange (`orange`) is 2.36:1 on paper and never sets text. Orange text is always `orange-ink` (5.43:1 on paper). The pair is wired as `--accent` (text) and `--accent-mark` (marks).
-
-**The Peach-and-Mint Pair Rule.** A problem card never appears without its solution card in the same row. Peach means "what went wrong", mint means "what fixed it", and neither fill is used for anything else.
+**The Status Pair Rule.** Orange means the problem; green means the solution and the gain it produced. `warn-soft` fills only a problem card and `good-soft` only a solution card. Each label carries a dot and its word, so colour is never the only signal.
 
 ## Typography
 
-**Display, Body and Label Font:** Noto Sans KR (weights 400, 500, 700), falling back to system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif. It is the web release of the deck's Source Han Sans KR, so the site and the PDF read as the same hand. One family carries everything; hierarchy comes from size, weight, and the section ink.
+**Display, Body and Label Font:** Pretendard Variable, self-hosted as subset woff2 files in `assets/fonts/pretendard/` with `font-display: swap`, falling back to Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif. One family sets Korean and Latin alike; hierarchy comes from size, weight, and tracking. The variable axis supplies the in-between weights: 650 for inline emphasis and small headings, 750 for the largest headings and figures.
 
 ### Hierarchy
-- **Display** (500, fluid 1.875rem to 2.5rem, line-height 1.35, -0.01em, max 22em): project page h1.
-- **Headline** (700, fluid 1.5rem to 1.875rem, line-height 1.35): section h2, always in the section ink. The home h1, the name on the cover, uses the same fluid size at weight 400 with the Korean name in 700.
-- **Title** (700, 1.375rem, line-height 1.35): card headings, sub-headings, table titles. Problem and solution labels and company names use this size at 500.
-- **Body** (400, 1.0625rem, line-height 1.8; 1.75 under 48rem): running text, prose measure 44em. Emphasis is 700 in the line; h4 inside a problem or solution card is body size at 700.
-- **Label** (400, 0.9375rem): masthead links, breadcrumb, on-page index, notes, footer.
-- **Caption** (400, 0.875rem, line-height 1.55): figure captions, pager direction labels, pills (500). 0.8125rem is the floor, kept for the spec table, small image-set captions, the contents-card note, the mobile scroll hint, and the result and plain tables under 48rem.
+- **Hero** (750, fluid 2.25rem to 3.75rem, line-height 1.18, -0.038em): the home h1 only.
+- **Display** (750, fluid 2rem to 2.75rem, line-height 1.2, -0.034em, max 22em): project page h1.
+- **Headline** (700, fluid 1.625rem to 2rem, line-height 1.3, -0.028em): section h2. The same fluid size at 750 and -0.03em sets the four stat figures (line-height 1.2) and the contact panel heading.
+- **Title** (700, 1.375rem, line-height 1.3, -0.022em): card headings, step names, company names, problem and solution labels. Sub-headings use it at 650.
+- **Lead** (400, 1.25rem, line-height 1.7, max 38em, `ink-2`): the home lede. The project lede uses the size at 500 with line-height 1.6 (max 44em); both drop to body size under 48rem. Project card titles use the size at 650 with line-height 1.4.
+- **Body** (400, 1.0625rem, line-height 1.75, measure 44em): running text. Inline emphasis is 650. Buttons are body size at 600; h4 items in a problem or solution card and pager titles are body size at 650.
+- **Label** (400, 0.9375rem, line-height 1.6): masthead links and the on-page index (500), breadcrumb, fact and stat labels, notes, project card text, tables (line-height 1.5), footer.
+- **Caption** (400, 0.875rem, line-height 1.55): figure captions and pager direction labels. At 600 it sets step links, the "more" line on a card, timeline pill links, and table header cells; step numerals are 700.
+- **Data** (400, 0.8125rem, line-height 1.5): the spec table, chips (600), small image-set captions, the mobile scroll hint, and the result and plain tables under 48rem. This is the floor.
 
-Below Headline the build uses five fixed sizes and no others: 0.8125rem, 0.875rem, 0.9375rem, 1.0625rem, and 1.375rem. The closing "Thank You" on the home page (500, fluid 2.5rem to 3.75rem, line-height 1.15) is the deck's last slide and the only line set larger than Display.
+The ramp is six fixed sizes and three fluid ranges. `hero-compact`, `display-compact`, and `headline-compact` are the phone ends of those ranges, not separate steps.
 
 ### Named Rules
-**The Keep-All Rule.** Korean lines break between words, never inside them: `word-break: keep-all`, with `overflow-wrap: anywhere` as the fallback for long Latin strings and URLs. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.
+**The Keep-All Rule.** Korean lines break between words, never inside them: `word-break: keep-all`, with `overflow-wrap: anywhere` as the fallback for long Latin strings and URLs. Headings use `text-wrap: balance`; paragraphs and list items use `text-wrap: pretty`.
 
-**The Tabular Figures Rule.** Tables set `font-variant-numeric: tabular-nums` by default, and dates and counts in running text take it through the `num` class, so columns of scores align.
+**The Tabular Figures Rule.** Tables, stat figures, timeline dates, and step numerals set `font-variant-numeric: tabular-nums`, so columns of scores align.
+
+**The Tightening Rule.** Tracking tightens as size grows: -0.022em on every heading by default, -0.028em at Headline, -0.034em at Display, -0.038em at Hero. Running text, labels, and captions are not tracked.
 
 ## Layout
 
-A single centered column (`wrap`, 72rem) with a fluid gutter (1.25rem on phones up to the `gutter` token). Project pages run in one fixed order: breadcrumb, title and lede, fact list (optionally beside one figure at 1.25fr to 1fr), on-page index, sections, pager, footer.
+A single centred column (max `wrap`) with a fluid gutter (1.25rem up to `gutter`). The home page runs hero, a full-width soft band holding the process section, then projects, research, career, the contact panel, and the footer. Project pages run in one fixed order: breadcrumb, title and lede, fact list, on-page index, sections, pager, footer.
 
-- **Vertical rhythm:** each section opens with fluid top padding (3.5rem up to `section`); the heading sits 1.25rem to 2rem above its content; sub-headings take 2rem to 3rem above. The pager sits 4rem to 7rem below the last section.
-- **Grids:** two-up and three-up card grids, the problem and solution row, and figure pairs all use equal `minmax(0, 1fr)` columns with a fluid gap (1rem up to `grid-gap`; three-up grids and figure pairs open slightly wider, to 2.25rem and 2.5rem). Card and box padding is fluid (1.25rem up to `box-pad`). The fact list is a 9.5rem label column plus content, with 1.6rem between rows.
-- **Breakpoints:** under 60rem, three-up grids and the fact-list-plus-figure intro stack. Under 48rem text and card grids are one column, body line-height eases to 1.75, fact labels sit above their values, the masthead drops the English name, and the pager stacks. Under 23rem the masthead links tighten (0.875rem, 0.75rem gap).
-- **Wide content:** the spec table (58rem) and panned diagrams (46rem; 34rem in the small variant; 62rem for the drawn diagram) keep a minimum width and scroll sideways inside their own focusable frame, with a muted hint line beneath under 48rem. The result, plain, and lines tables hold a minimum width on larger screens (38rem, 25rem, 24rem); under 48rem they drop it and tighten their type and padding to fit a phone without scrolling.
-- **Anchors:** in-page jumps clear the sticky masthead (`scroll-padding-top` is `mast-h` plus 1.5rem).
-- **Print:** masthead, on-page index, pager, and skip link are hidden; cards drop their shadow and avoid breaking across pages.
+- **Tokens:** only `wrap`, `gutter`, and `mast-h` are custom properties. `section`, `box-pad`, and `grid-gap` record fluid values the stylesheet repeats as literals.
+- **Vertical rhythm:** each section opens with fluid top padding (3.5rem up to `section`); its h2 sits 1.25rem to 2rem above the content; sub-headings take 2rem to 3rem above. The band has 3rem to 5rem of padding above and below. The contact panel, the pager, and the footer each sit 4rem to 7rem below what precedes them.
+- **Hero:** two columns at 1.2fr to 0.8fr with a 2rem to 4.5rem gap: copy on the left, a stack of three overlapping 16:10 result images on the right. The four-cell results strip closes it, 2.75rem to 4.5rem below.
+- **Grids:** the project grid is three-up; cards, problem and solution rows, and figure pairs are two-up. All use equal `minmax(0, 1fr)` columns with a fluid gap (1rem up to `grid-gap`; figure pairs open to 2.5rem), and cards in a row stretch to the same height. A side-heading split sets the heading at 1fr beside content at 1.9fr. Label columns are 9.5rem in the fact list and paper list and 11rem for timeline dates. The process runs as five equal columns.
+- **Breakpoints:** under 62rem the project grid goes two-up, the results strip becomes two by two, the process turns into a vertical list with its line on the left, the split stacks, and the hero images are hidden. Under 48rem everything is one column, label columns sit above their values, ledes drop to body size, the masthead drops the English name and the longer link words, and the pager stacks. Under 23rem the masthead links tighten to 0.875rem.
+- **Wide content:** the spec table keeps a 58rem minimum at every width and scrolls sideways inside its own focusable, labelled region. Diagrams fit their column on larger screens; under 48rem a panned diagram holds a minimum width (46rem; 34rem in the small variant; 62rem for the drawn diagram) and scrolls sideways inside its focusable frame. Under 48rem both show a muted hint line beneath. The result, plain, and lines tables hold 38rem, 25rem, and 24rem on larger screens; under 48rem they drop the minimum and tighten to fit a phone.
+- **Anchors:** in-page jumps scroll smoothly and clear the sticky masthead (`scroll-padding-top` is `mast-h` plus 1.5rem).
+- **Print:** the masthead, on-page index, pager, and skip link are hidden; cards drop their shadow and avoid breaking across pages.
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal: tinted card fills on cream paper, held by 2px lines in a slightly deeper tint. The sticky masthead is separated by a 1px rule and 94% paper, with no blur.
+Low, soft, and layered. A surface rests on a hairline plus a barely visible shadow and lifts only in answer to the pointer. Shadows are tinted with `ink`, never pure black.
 
 **Shadow Vocabulary**
-- **Card shadow** (`box-shadow: 0 1px 2px rgb(22 22 22 / 0.04), 0 10px 24px -14px rgb(22 22 22 / 0.14)`): data cards, problem cards, solution cards. Removed in print.
-- **Pinned-column line** (`box-shadow: inset -1px 0 0` in `grid`): redraws the right edge of the spec table's sticky first column. A line, not elevation.
+- **Rest** (`--shadow-1`, `box-shadow: 0 1px 2px rgb(11 19 36 / 0.05)`): buttons, the results strip, project cards, the fact list and paper list, cards, problem and solution cards, pager links.
+- **Lift** (`--shadow-2`, `box-shadow: 0 1px 2px rgb(11 19 36 / 0.04), 0 14px 30px -16px rgb(11 19 36 / 0.22)`): hovered project cards, hovered pager links, hovered zoomable figures. The hero image stack carries it at rest, with an added `0 0 0 1px` ring in `line`.
+- **Pinned-column line** (`box-shadow: inset -1px 0 0` in `line`): redraws the right edge of the spec table's sticky first column. A line, not elevation.
 
-**The One Shadow Rule.** The card shadow is the only drop shadow in the system and belongs to the three card kinds. Tables, figures, the masthead, and the pager stay flat.
+The masthead is the one translucent surface: white at 86% with `backdrop-filter: saturate(1.6) blur(14px)` over a 1px `line`, so the links stay legible while content scrolls beneath.
+
+**The Rest and Lift Rule.** There are two shadows. Rest sits under buttons and bordered cards; Lift is the hover answer of a linked card, and the hero image stack is its only resting use. Tables, figures at rest, the band, and the contact panel carry no shadow, and print removes shadows from cards.
 
 ## Shapes
 
-Soft rectangles with visible lines. Cards and problem and solution boxes share one corner (14px, `--radius`) and a 2px border in their own line tint. The portrait is rounder (1.75rem), the pill is fully round (999px), scroll frames, app screenshots, and the skip link use 6px, and thumbnails and the focus ring use 3px.
+Rounded rectangles bound by hairlines. Every card-like container shares one corner (`radius`, 14px): cards, problem and solution cards, the results strip, the fact list, the paper list, tables, project cards, pager links, and the hero images. Buttons and the meta box in a project head use `radius-s` (10px), as do zoom links and pan frames. Masthead links, the skip link, and figure images use 8px; small thumbnails 6px; the focus ring 4px. The contact panel is the roundest rectangle at 22px. Chips and pill links are fully round (999px), and the portrait, list dots, and step markers are circles. The four corner cells of a table round by `radius` minus 1px so the header fill meets the frame.
 
-Rules are 1px in `rule` for page furniture. Tables are drawn in ink: the result table and the plain table have a 1px ink grid inside a 2px ink frame; the lines table has only row rules; the spec table has a lighter 1px grid (`grid`) with one 2px ink divider before the measured columns. The drawn diagram follows the tables: white boxes with a 2px ink outline and 10px corners over lavender backing blocks, joined by 2px ink arrows.
+Borders are 1px in `line`. `line-strong` marks a control that must read as a control (ghost button, timeline pill links) and a hovered card. Tinted surfaces take a border in their own tint (`accent-line`, `warn-line`, `good-line`). The hero images sit in a 4px white frame.
 
-Underlines are part of the form language: links carry a 1.5px underline in the section ink at 55% strength, fact labels a 1.5px ink underline, and each problem or solution label a 1px rule beneath it, 60% of the box width up to 16rem. List markers are small round dots (0.32em), in the text color or the section mark color.
+Text links carry a 1.5px underline in `line-strong` at a 0.24em offset; on hover the text turns `accent` and the underline follows it. Masthead links, buttons, pills, and whole-card links have no underline. Focus is a 2px `accent` outline at a 3px offset. List markers are small round dots (0.32em) in the text colour or in `accent`, open rings (0.4em, 1.5px) at the second level, and muted tabular numerals for numbered steps. The drawn diagram uses white boxes with a 2px `ink` outline over `accent-soft` backing blocks, joined by 2px `ink` lines.
 
 ## Components
 
-The site has no buttons, inputs, or forms. Shared states: links shift to the section ink and firm up their underline on hover (0.2s, `cubic-bezier(0.16, 1, 0.3, 1)`); every focusable element shows a 2px section-ink outline at 3px offset on `:focus-visible`.
+Shared states: colour, border, and background transitions run 0.2s on `cubic-bezier(0.16, 1, 0.3, 1)`; every focusable element shows the focus outline on `:focus-visible`. The site has no inputs or forms, so there are no disabled, loading, or error states.
+
+### Buttons
+The only filled controls. Primary: `accent` fill and border, white text at body size and 600 (line-height 1.3), 10px corners, 0.7rem by 1.15rem padding, Rest shadow, and an optional 1.1em inline SVG arrow stroked in the text colour. Hover moves fill and border to `accent-ink`; active presses 1px down. Ghost: white fill, `ink` text, `line-strong` border; hover fills `bg-soft`. A button group holds one primary with ghosts beside it.
+
+### Chips
+Small non-interactive tags that name an employer, a track, or a domain. Fully round, 1px `line` border, `bg-soft` fill, `ink-2` text at data size and 600, 0.15rem by 0.6rem padding. The accent variant (`accent-soft` fill, `accent-line` border, `accent-ink` text) marks company work on a project card.
+
+### Pill links
+The on-page index of a project page: a wrapped row of pills with a 1px `line` border, white fill, `ink-2` text at label size and 500, 0.35rem by 0.85rem padding. Hover takes an `accent` border, `accent-soft` fill, and `accent-ink` text. The project links under a timeline entry use the same shape with a `line-strong` border at caption size and 600 (0.3rem by 0.75rem).
 
 ### Masthead and progress rule
-The running head of the document. Sticky, `mast-h` tall, paper at 94% with a 1px `rule` beneath. Left: the name (Korean in 700, English beside it, hidden under 48rem). Right: four label-size links without underlines; the current section's link takes the section ink. The row wraps when name and links no longer fit on one line. A 2px progress rule in the section mark color runs along the bottom edge as the page scrolls. It is driven by CSS scroll timelines only, stays at zero width where those are unsupported, and is hidden under reduced motion.
+Sticky, at least `mast-h` tall, translucent white over a 1px `line`. Left: the name, Korean at 700 with the English beside it in `muted` (hidden under 48rem). Right: four label-size links at 500 in `ink-2` with 8px corners and 0.4rem by 0.7rem padding; hover fills `bg-soft` and darkens to `ink`; the current section's link is `accent` on `accent-soft`. The row wraps when both no longer fit. A 2px `accent` progress rule runs along the bottom edge as the page scrolls. It is driven by CSS scroll timelines only, stays at zero width where those are unsupported, and is hidden under reduced motion.
 
-### Breadcrumb
-Where this page sits in the deck. Label size, muted, items separated by a slash in `rule`; the last item is the section ink at 700. Hover moves an item to the section ink.
+### Hero and results strip
+Home only, on the hero wash. An identity row (a 3.5rem round portrait with a 1px `line` border, the name at 700, the role in `muted` at label size), the Hero headline, the Lead, and a button group. Beside it, three overlapping result images with 14px corners, a 4px white frame, and the Lift shadow with its 1px ring; hidden under 62rem. The results strip is one bordered container (14px corners, Rest shadow) split into four cells by 1px lines. Each cell sets a figure at Headline size and 750 with tabular numerals above a `muted` label-size caption, with 1.4rem, 1.6rem, 1.5rem padding.
 
-### Fact list
-The deck's underlined field labels (간단 소개, 기술 스택, 담당 기간, 역할). A definition list in two columns: a 9.5rem label in 700 with a 1.5px underline, then the value in body text. Under 48rem the label sits above its value. A stacked variant is used for the research overview on the home page.
+### Process steps
+An ordered list of five steps on the soft band. A 2px `line-strong` connector runs across the top with a 0.8rem ring marker per step (white fill, 2px `accent` border; the last marker is filled). Each step sets an `accent` numeral at caption size and 700, a Title-size name, a label-size line in `ink-2`, and a caption-size link in `accent-ink` to the project that proves it. Under 62rem it becomes a vertical list with the connector on the left. The numerals mark a real sequence; section headings elsewhere carry no number or label above them.
 
-### Data card
-The deck's lavender-bordered card. `card` fill, 2px `card-line` border, 14px corners, fluid padding up to `box-pad`, card shadow. Heading at Title size, then paragraphs with a bold lead-in term. Two home variations share the shell: the contents card (deck ordinal 01 to 03 in muted, title in the section ink, a ruled list with section-mark dots) and the career card (ordinal, company name, ruled body, pill beneath). The ordinals are the deck's own contents numbering and belong to these cards only.
+### Project card
+The whole card is one link. White, 1px `line` border, 14px corners, Rest shadow, clipped. A 16:10 thumbnail over `bg-soft` with a hairline beneath, then a body (1.2rem, 1.35rem, 1.4rem padding; 0.5rem gap) holding a chip, the title (Lead size at 650), one label-size result sentence in `ink-2` with its key figure in `accent` at 700, and a caption-size "more" line in `accent-ink` pinned to the bottom. Hover, over 0.35s: the card rises 3px, takes the Lift shadow and a `line-strong` border, and the thumbnail scales to 1.03 over 0.6s.
 
-### Pill
-Domain tag on a career card. `pill` fill, fully round, 0.2rem by 0.9rem padding, caption size at 500. Text is ink, or `blue` or `gold` to match the company wordmark. Not interactive.
+### Card, fact list, and paper list
+Card: white, 1px `line` border, 14px corners, fluid padding up to `box-pad`, Rest shadow, a Title-size heading, 0.75rem between children. The fact list is one such container (0.25rem by 1.5rem padding) laid out as a definition grid: a 9.5rem `muted` label at label size and 600, then the value in body text, rows divided by hairlines. Under 48rem each label sits above its value. The paper list is the same idea with one bordered row per paper.
 
 ### Problem and solution pair
-The signature component. Two equal columns that stretch to the same height: a peach problem card (`problem` fill, `problem-line` border, label in `problem-ink`) and a mint solution card (`solution` fill, `solution-line` border, label in `green`). Same shell as the data card. Each opens with a Title-size label at 500 over a short 1px rule, then h4 items at body size in 700. Lists inside use small round dots, in the text color or the section mark color. Under 48rem the pair stacks, problem first.
+The signature component. Two equal columns that stretch to the same height: a problem card (`warn-soft` fill, `warn-line` border) and a solution card (`good-soft` fill, `good-line` border), each on the Card shell. Each opens with a Title-size label at 700 led by a 0.6rem dot, both in `warn` or `good`; items inside are h4 at body size and 650 with supporting text in `ink-2`. Stacked pairs are separated by the grid gap. Under 48rem the pair stacks, problem first.
 
-### Result table
-The deck's benchmark table. White ground, 1px ink grid in a 2px ink frame, navy header row with white text at 500, centered cells at 0.7rem by 0.9rem. The best score in each column is `red` at 700; the "Ours" row label is right-aligned at 700. Its title is a Title-size sub-heading above the table, which also names the scroll region. Minimum width 38rem inside that focusable region; under 48rem it drops the minimum and tightens (0.8125rem type, 0.55rem by 0.25rem padding) so all five columns fit a phone.
+### Tables
+One base: white ground, a 1px `line` frame with 14px corners, rows divided by hairlines, centred cells with 0.8rem by 0.9rem padding, label size at line-height 1.5, tabular figures. Header rows are `bg-soft` with `ink-2` text at caption size and 600; row headers are 500 and left-aligned. The best value in a comparison is `accent` at 700; a gain is `good` at 650 on its own line.
+- **Result table:** benchmark comparisons, 38rem minimum. The "ours" row is filled `accent-soft` with its row header at 700.
+- **Spec table:** dense device and accuracy data at data size, 58rem minimum, with column hairlines, no wrapping in body cells, and a pinned first column. Target header cells are `good` on `good-head`; measured header cells are `accent-ink` on `accent-soft`; measured values are `accent` at 700, and a `line-strong` divider precedes them.
+- **Lines table and plain table:** small comparisons (24rem and 25rem minimum; the plain table at caption size).
 
-### Spec table
-The dense device table. White ground, 1px `grid` lines, 0.8125rem text, no wrapping in body cells, minimum width 58rem inside a focusable scroll region. The first column stays pinned while the table scrolls. Header groups are color coded: pink for device facts, green for targets, peach for measured results; measured cells are `red` at 500 and a 2px ink divider precedes them. Gains are `green` at 700 on their own line. Two quieter relatives exist for small comparisons: a lines table with row rules only, and a plain table with the result table's ink grid and frame but no header fill. Both tighten to fit under 48rem.
+Every table sits in a focusable, labelled scroll region. Under 48rem the result, lines, and plain tables drop their minimum width and tighten their padding; the result and plain tables also drop to data size.
 
 ### Figure
-Evidence from the deck. A raster crop centered in its column with an optional caption (caption size, `ink-2`, centered; left-aligned variant available). Zoomable figures wrap the image in a link to the full-size file (the video still links to the video). Wide diagrams sit in a focusable pan frame (6px corners) that keeps the image at least 46rem wide (34rem in the small variant) and scrolls sideways; under 48rem a muted hint sits beneath it. One diagram is redrawn as inline SVG in the same frame (62rem minimum) with label-size text and a title and description for assistive technology. A disclosure beneath a diagram can restate its embedded text as HTML; its summary is the section ink at 500. Every raster in `assets/img/` has explicit dimensions, Korean alt text describing the content, and a JSON origin note beside it.
+Evidence. A raster crop centred in its column with 8px corners and an optional caption (caption size, `muted`, centred; a left-aligned variant exists; bold terms in `ink` at 600). Zoomable figures link to the full-size file: the image takes a 1px `line` border, and hover moves it to `line-strong` with the Lift shadow over 0.25s. Wide diagrams sit in a focusable pan frame (10px corners) that, under 48rem, holds a minimum width and scrolls sideways. One diagram is redrawn as inline SVG with label-size text. A disclosure beneath a diagram restates its embedded text as HTML; its summary is `accent-ink` at 600.
 
-### On-page index and pager
-The on-page index is a wrapped row of label-size links in `ink-2` between two 1px rules, placed after the intro. The pager closes each project page above a 1px rule: previous on the left, next on the right, each a muted caption-size direction label over the title at body size in 500. Under 48rem it stacks and left-aligns.
-
-### Skip link
-First focusable element on every page. Ink fill, paper text, 6px corners, 0.5rem by 1rem padding; off-screen until focused.
+### Breadcrumb, pager, contact panel, footer
+- **Breadcrumb:** label-size `muted` links at 500 separated by slashes in `line-strong`; the last item is `accent-ink` at 600; hover turns an item `accent`.
+- **Pager:** two bordered cards (14px corners, Rest shadow, 1.1rem by 1.35rem padding), each a `muted` caption-size direction label over a body-size title at 650. The next card aligns right. Hover, over 0.25s: `line-strong` border, Lift shadow, 2px rise. Under 48rem it stacks and left-aligns.
+- **Contact panel:** home only. 22px corners, an `accent-line` border, the `cta-top` to `cta-bottom` gradient, 2rem to 4rem padding. A Headline-size heading at 750, one `ink-2` paragraph (max 40em), and a button group.
+- **Footer:** a 1px `line` above, label size in `muted`, 1.75rem above and 2.5rem below.
+- **Skip link:** first focusable element on every page. `ink` fill, white text, 8px corners, 0.5rem by 1rem padding; off-screen until focused.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set `data-section` on `body` (`research`, `work`, `personal`, or `home`) and let `--accent` color headings, links, focus, and the progress rule.
-- **Do** use `orange-ink` (#a84d10) for any orange text and keep `orange` (#ff8438) for marks such as the progress rule and list dots.
-- **Do** place every problem card beside a solution card in one two-column row, peach first, mint second.
-- **Do** keep Korean body text at line-height 1.8 with `word-break: keep-all`, and limit weights to 400, 500, and 700.
-- **Do** put numbers in real tables with tabular figures, the best score in `red` (#cf1322) at 700.
-- **Do** keep the spec table and wide diagrams in a focusable, labelled scroll region with a minimum width, and let the simpler tables tighten to fit a phone.
-- **Do** give every raster explicit width and height, Korean alt text that states what the figure shows, and its origin note.
-- **Do** keep text pairings at WCAG AA or better; the lowest shipped pairing is red on the peach card at 4.80:1.
+- **Do** resolve every interactive or emphasised element to `accent` (#1f4fd8) or `accent-ink` (#173cab), with one primary button per group and ghost buttons beside it.
+- **Do** build surfaces from a white fill, a 1px `line` (#e3e7ee) border, 14px corners, and the Rest shadow; keep the Lift shadow for hover on linked cards and for the hero image stack.
+- **Do** place every problem card beside a solution card in one row, problem first: `warn-soft` (#fffaf4) then `good-soft` (#f5fcf8), each with a dotted label in `warn` or `good`.
+- **Do** set all type in Pretendard Variable at the sizes in the ramp, tightening tracking from -0.022em to -0.038em as size grows.
+- **Do** keep Korean text at `word-break: keep-all`, body line-height 1.75, and a 44em measure.
+- **Do** put numbers in real tables with tabular figures, the best value in `accent` at 700 and gains in `good`.
+- **Do** keep the spec table and wide diagrams in a focusable, labelled scroll region so they can scroll sideways on a phone, and let the simpler tables tighten to fit.
+- **Do** keep text pairings at 4.5:1 or better; the tightest shipped pairing is `muted` on the status tints at about 5.7:1.
+- **Do** put entrance motion behind `prefers-reduced-motion: no-preference` and cut transitions to 0.01ms under `reduce`.
 
 ### Don't:
-- **Don't** set text in bright orange (#ff8438); it is 2.36:1 on paper.
-- **Don't** bring back the deck's pure red or its original gray for text; `red` and `muted` are the contrast-safe replacements.
-- **Don't** let a second section ink color headings, links, or the progress rule on a project page, and don't add a new hue for wayfinding.
-- **Don't** use peach or mint fills for anything other than the problem and solution pair.
-- **Don't** add a shadow to anything except the three card kinds, and don't add gradients, blur, or glass; every surface is a flat fill with a 1px or 2px line.
-- **Don't** open with a dark hero or lay projects out as a grid of identical tiles.
-- **Don't** paste a whole slide as an image; re-set its text as HTML and keep rasters for diagrams and result images.
-- **Don't** add entrance or scroll-triggered animation to reading content; motion is limited to 0.2s link color changes and the scroll-linked progress rule, both disabled under reduced motion.
+- **Don't** add a second accent hue or give sections and pages a colour of their own.
+- **Don't** use `warn-soft` or `good-soft` for anything other than the problem and solution pair.
+- **Don't** switch to a dark ground, neon accents, or terminal styling.
+- **Don't** bring back the earlier deck look: cream paper, per-section inks, or 2px tinted card borders.
+- **Don't** add a shadow heavier than Lift, a coloured glow, or a gradient beyond the two that exist (the hero wash and the contact panel).
+- **Don't** blur or frost anything other than the masthead.
+- **Don't** add entrance or scroll-driven animation beyond the single hero entrance (0.7s rise, staggered up to 0.3s) and the masthead progress rule; hover transitions stay between 0.2s and 0.35s, with the 0.6s thumbnail zoom as the one exception.
+- **Don't** set text below 0.8125rem or track it tighter than -0.038em.
