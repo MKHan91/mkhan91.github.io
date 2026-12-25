@@ -29,8 +29,11 @@ delegated: 정적 HTML/CSS (빌드 도구 없음). GitHub Pages의 `mkhan91.gith
 - 진입 경로: GitHub 프로필(`github.com/MKHan91`)의 Portfolio 버튼, 이력서의 링크.
 - 원본: Canva 발표 자료(16:9, 38장). PDF 제출이 필요한 곳에는 원본을 계속 쓴다.
 - 구조(사용자 확인): 홈 + 프로젝트별 상세 페이지 6개.
-- 홈 순서: 소개와 핵심 수치 → 문제 정의부터 배포까지(다섯 단계) → 프로젝트 → 대학원 연구 경험 → 회사 경력 → 연락처.
-- 프로젝트 순서(사용자 확인): 원본 PDF 순서를 따른다. 대학원 연구(MDE, Semantic Segmentation) → 회사 경력(Feet Detection, Multi-view 3D Pose, Portrait Segmentation) → 개인 프로젝트(석사 논문 멘토링). 회사 경력도 OnePredict → HUINNO → DEEPIXEL 순서로 적는다.
+- 홈 순서(사용자 확인): 소개와 핵심 수치 → 회사 경력(최신 순, 회사별 프로젝트 포함) → 대학원 연구 경험(프로젝트 포함) → 개인 프로젝트 → 문제 정의부터 배포까지(다섯 단계) → 연락처.
+- 프로젝트 순서: 홈의 구역 순서를 따른다. 회사 프로젝트(Feet Detection → Multi-view 3D Pose → Portrait Segmentation) → 대학원 연구(MDE → Semantic Segmentation) → 개인 프로젝트(석사 논문 멘토링). 구역 안에서는 원본 PDF 순서를 유지한다.
+- 첫 화면에 현재 회사, 경력 기간, 학력을 한 줄로 적는다. (사용자 확인) 핵심 수치는 7~8 ms, 0.20 MB, KITTI 세계 1위, 논문 인용 1,026회다. (사용자 확인)
+- 다섯 단계에는 설명 문장이나 링크 없이 해당 프로젝트 이름만 적는다. (사용자 요청)
+- OnePredict와 HUINNO 칸에는 본인이 한 일을 적지 않고 회사 소개만 둔다. (사용자 확인)
 
 ## Capabilities and Constraints
 
