@@ -8,22 +8,22 @@ related_targets: []
 # Surface brief: portfolio site (home + six project pages)
 
 - **Scope:** `index.html` and `projects/*.html`. One shared stylesheet.
-- **Mode:** Read. A hiring manager or interviewer comes to understand what this engineer did and how well it worked.
+- **Mode:** Persuade on the home page (a recruiter decides whether to read on and get in touch); Read on the project pages.
 - **Audience and job:** Korean and overseas recruiters and interviewers judging a computer vision research engineer; they scan the home page, then read one project closely.
 - **Proof:** the source deck's own figures: tables, architecture diagrams, before/after numbers, result images.
-- **Constraints:** keep the Canva deck's look; no phone number or birth date; Korean first; static HTML/CSS on GitHub Pages; original copy and numbers unchanged except clear typos.
-- **Open decisions:** English version; real video embeds for the feet-detection and portrait-segmentation results.
+- **Constraints:** light background; original copy and numbers unchanged except clear typos; no phone number or birth date; Korean first; static HTML/CSS on GitHub Pages; restrained motion.
+- **Open decisions:** English version; real video embeds for the feet-detection and portrait-segmentation results; tech stack line for the thesis mentoring page.
 
 ## Direction contract
 
-**THESIS:** The deck, re-set as a document. Each project page reads top to bottom as intro, data, problem and solution, architecture, results. It refuses the engineer-portfolio default of a dark hero with a grid of identical project tiles.
+**THESIS:** The category standard, played straight at a product-site finish: a clean engineer portfolio whose one idea is "from problem definition to deployment". It refuses the dark, neon, terminal-styled developer portfolio and the previous slide-deck look.
 
-**OWN-WORLD:** Cream paper ground (#fdfcf7), near-black Noto Sans KR text. Three section inks carry wayfinding: green (#006635) for graduate research, violet (#5e17eb) for company work, orange (#ff8438) for personal projects. Lavender-bordered data cards; a peach "problem" card always paired with a mint "solution" card; underlined field labels (간단 소개, 기술 스택) in a two-column fact list; navy-headed result tables with red best scores.
+**OWN-WORLD:** White ground with a faint blue wash behind the hero, near-black slate ink, one blue accent (#1f4fd8), Pretendard throughout. Hairline borders, 14px radii, soft layered shadows, pill chips, a sticky translucent masthead. Problem cards sit on a faint orange tint and solution cards on a faint green tint, each with a coloured dot and title.
 
-**STORY:** The visitor sees who this is and what he works on, picks a project from the three contents cards, reads the problem and its fix side by side, checks the numbers, and writes to the email address.
+**STORY:** The visitor reads who this is and the one-line claim, sees four measured results, follows the five steps from analysis to deployment (each linked to the project that proves it), opens a project card, and writes to the email address.
 
-**FIRST VIEWPORT:** Home opens as the deck's cover: role line, name in Korean and English, email, portrait at the right, then the four-line positioning statement with violet highlights. The contents cards follow directly below and are the primary action.
+**FIRST VIEWPORT:** Identity row (photo, name, role), a large three-line headline, one lead sentence, the primary button "프로젝트 보기" with email and GitHub beside it, and a stack of three result images at the right. A four-cell results strip closes the fold.
 
-**FORM:** A presentation deck turned into a set of documents with a contents page. seed: none (pinned) "그 디자인 그대로 io에 올리고 싶은데", "홈 + 프로젝트별 페이지".
+**FORM:** The category standard ("The usual"), chosen by the user from a three-card hand; craft bar named by the user as Stripe and Linear. seed: seed:167eb913c98dbc32. The dealt direction (a camera test chart) and the alternate (a lab notebook) were shown and not chosen.
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

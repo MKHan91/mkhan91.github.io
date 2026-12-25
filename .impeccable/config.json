@@ -2,25 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "ai-color-palette",
-        "value": "*",
-        "files": [
-          "**/*.html"
-        ],
-        "createdAt": "2026-12-25T11:48:09.679Z",
-        "reason": "Violet #5e17eb is the source deck ink for the company-work section; the user asked to keep the Canva design"
-      },
-      {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "**/*.html"
-        ],
-        "createdAt": "2026-12-25T11:48:09.687Z",
-        "reason": "Cream ground comes from the source deck; the user asked to keep the Canva design"
-      }
-    ]
+    "ignoreValues": []
   }
 }

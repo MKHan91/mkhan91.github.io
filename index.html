@@ -4,15 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>한명규 Han Myungkyu | Computer Vision Research Engineer</title>
-  <meta name="description" content="컴퓨터 비전 연구 엔지니어 한명규의 포트폴리오. 단안 깊이 추정, 시맨틱 세그멘테이션, 온디바이스 경량 모델 프로젝트를 문제 정의와 결과 수치로 소개합니다.">
+  <meta name="description" content="컴퓨터 비전 연구 엔지니어 한명규의 포트폴리오. 문제를 정의하고, 모델을 설계하고, 실제 환경에서 동작하게 만든 프로젝트를 결과 수치와 함께 소개합니다.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="한명규 Han Myungkyu | Computer Vision Research Engineer">
-  <meta property="og:description" content="Computer Vision 파이프라인 구축과 온디바이스 최적화 경험을 가진 딥러닝 리서치 엔지니어의 포트폴리오.">
+  <meta property="og:description" content="문제를 정의하고, 모델을 설계하고, 실제 환경에서 동작하게 만듭니다.">
   <meta property="og:url" content="https://mkhan91.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdfbf5'/%3E%3Cpath d='M7 23V9l9 9 9-9v14' fill='none' stroke='%235e17eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4fd8'/%3E%3Cpath d='M8 22V10l8 8 8-8v12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-section="home">
@@ -22,9 +20,9 @@
     <div class="wrap mast__in">
       <a class="mast__name" href="#top"><b>한명규</b><span>Han Myungkyu</span></a>
       <nav class="mast__nav" aria-label="주요 메뉴">
-        <a href="#contents">목차</a>
-        <a href="#research">대학원 연구</a>
-        <a href="#career">회사 경력</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#research"><span class="mast__long">대학원 </span>연구</a>
+        <a href="#career"><span class="mast__long">회사 </span>경력</a>
         <a href="#contact">연락처</a>
       </nav>
     </div>
@@ -32,151 +30,249 @@
   </header>
 
   <main id="main">
-    <div class="wrap" id="top">
-
-      <section class="cover" aria-labelledby="cover-name">
-        <div>
-          <p class="cover__role">Computer Vision Research Engineer</p>
-          <h1 class="cover__name" id="cover-name"><b>한명규</b><span>Han Myungkyu</span></h1>
-          <p class="cover__contact"><a href="mailto:audrbz@naver.com">audrbz@naver.com</a></p>
+    <div class="hero-bg" id="top">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero__top">
+          <div class="hero__copy">
+            <div class="who">
+              <img src="assets/img/home/portrait.webp" width="489" height="741" alt="한명규의 인물 사진">
+              <p><b>한명규 Han Myungkyu</b><span>Computer Vision Research Engineer</span></p>
+            </div>
+            <h1 id="hero-title">문제를 정의하고, 모델을 설계하고, 실제 환경에서 동작하게 만듭니다.</h1>
+            <p class="lede">Computer Vision 파이프라인 구축과 온디바이스 최적화 경험 상용화 수준의 연구/개발에 기여할 수 있는 딥러닝 리서치 엔지니어 입니다.</p>
+            <div class="actions">
+              <a class="btn" href="#projects">프로젝트 보기
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="mailto:audrbz@naver.com">audrbz@naver.com</a>
+              <a class="btn btn--ghost" href="https://github.com/MKHan91">GitHub</a>
+            </div>
+          </div>
+          <div class="hero__media" aria-hidden="true">
+            <img src="assets/img/thumbs/portrait.webp" width="800" height="500" alt="">
+            <img src="assets/img/thumbs/feet.webp" width="800" height="500" alt="">
+            <img src="assets/img/thumbs/seg.webp" width="800" height="500" alt="">
+          </div>
         </div>
-        <img class="cover__portrait" src="assets/img/home/portrait.webp" width="489" height="741" alt="한명규의 흑백 인물 사진">
-      </section>
-
-      <div class="cover__statement">
-        <p><span class="hl-violet">Computer Vision 파이프라인 구축</span>과 <span class="hl-violet">온디바이스 최적화 경험</span> 상용화 수준의 연구/개발에 기여할 수 있는 딥러닝 리서치 엔지니어 입니다.</p>
-        <ul>
-          <li>기계 설비, 의료, AR 등 다양한 산업 분야의 스타트업에서 인공지능 기술을 연구/개발하며 <span class="hl-violet">각기 다른 도메인의 문제를 풀어왔습니다.</span></li>
-          <li>다양한 산업 도메인을 경험하며, 좋은 AI 모델을 만드는 것 못지않게 <span class="hl-violet">문제를 정확히 정의하는 것이 중요</span>하다는 것을 배웠습니다.</li>
-          <li>현상을 분석해 정확한 문제 정의와 해결 방법을 도출하는 연구원이자, 실무에 최적화된 솔루션을 구현하는 엔지니어로 성장하고 있습니다.</li>
-        </ul>
-      </div>
-
-      <section class="sec" id="contents" aria-labelledby="contents-title">
-        <h2 id="contents-title">Contents</h2>
-        <div class="grid-3 toc-grid">
-
-          <div class="toc-col sec--green">
-            <div class="card toc-card">
-              <p class="toc-card__no">01</p>
-              <h3 class="toc-card__title">대학원 연구 경험</h3>
-              <ul class="toc-card__list">
-                <li><a href="#research">Overview</a></li>
-                <li><a href="projects/monocular-depth-estimation.html">Monocular Depth Estimation</a></li>
-                <li><a href="projects/semantic-segmentation.html">Semantic Segmentation</a></li>
-              </ul>
-            </div>
-            <p class="toc-summary"><b>Summary:</b> Visual Scene Understanding</p>
-          </div>
-
-          <div class="toc-col sec--violet">
-            <div class="card toc-card">
-              <p class="toc-card__no">02</p>
-              <h3 class="toc-card__title">회사 경력</h3>
-              <p class="toc-card__note">현재 근무 중인 회사 위주로 작성</p>
-              <ul class="toc-card__list">
-                <li><a href="projects/feet-detection.html">Lightweight Feet Detection &amp; 6-DoF 3D Pose Estimation</a></li>
-                <li><a href="projects/multi-view-3d-pose.html">Multi-view 3D Pose Estimation</a></li>
-                <li><a href="projects/portrait-segmentation.html">Ultra-lightweight Portrait Binary Segmentation</a></li>
-              </ul>
-            </div>
-            <p class="toc-summary"><b>Summary:</b> On-device inference, Ultra-lightweight</p>
-          </div>
-
-          <div class="toc-col sec--orange">
-            <div class="card toc-card">
-              <p class="toc-card__no">03</p>
-              <h3 class="toc-card__title">개인 프로젝트</h3>
-              <ul class="toc-card__list">
-                <li class="plain">Workout Pose Estimation &amp; Tracking</li>
-                <li><a href="projects/thesis-mentoring.html">석사 논문 멘토링</a><br>Self-supervised Monocular Depth Estimation</li>
-                <li class="plain">해커스 · 자율주행 강의</li>
-              </ul>
-            </div>
-            <p class="toc-summary"><b>Summary:</b> Playground</p>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="sec sec--green" id="research" aria-labelledby="research-title">
-        <h2 id="research-title">대학원 연구 경험</h2>
-        <dl class="facts facts--stack">
-          <dt>연구실 소개</dt>
-          <dd>한양대 (서울) - 로봇 지능 및 제어 연구실 (INCORL), 지도 교수님: 서일홍</dd>
-
-          <dt>연구 분야</dt>
-          <dd>
-            <p>Path Planning | Robot Manipulation | Navigation | <span class="hl-green">Recognition</span></p>
-            <p>→ 로봇 자율주행의 딥러닝 기반 장애물 회피를 위한 컴퓨터 비전 연구</p>
-          </dd>
-
-          <dt>프로젝트 활동</dt>
-          <dd>
-            <p>환경변화에 스스로 대응하고 처음 가는 환경에서도 목표장소에 도달할 수 있는 딥러닝 기반 서비스 로봇용 실내 자율주행 원천기술 개발</p>
-            <p class="num">(2017.09.01 ~ 2021.12.31)</p>
-          </dd>
-
-          <dt>Paper</dt>
-          <dd>
-            <dl class="papers">
-              <dt>arXiv</dt>
-              <dd><a href="projects/monocular-depth-estimation.html">From Big to Small: Multi-Scale Local Planar Guidance for Monocular Depth Estimation</a> (2저자) <span class="note num">- Citation: 1,026회 (2026.04 기준)</span></dd>
-              <dt>2019 한국 로봇 학회</dt>
-              <dd><a href="projects/semantic-segmentation.html">Semantic Segmentation with Multi-scale Dilated Convolution of Dense Structure</a> (1저자)</dd>
-              <dt>석사 학위 논문</dt>
-              <dd>심층 신경망에서 더욱 넓은 수용 영역에서의 컨볼루션과 이들의 조밀한 조합을 이용한 영상 내 물체 인식 및 분할 기술</dd>
-            </dl>
-          </dd>
+        <dl class="stats">
+          <div><dt>Galaxy S9 모바일 CPU 인물 분할 추론</dt><dd>7~8 ms</dd></div>
+          <div><dt>인물 분할 모델 크기</dt><dd>0.20 MB</dd></div>
+          <div><dt>KITTI 뎁스 예측 벤치마크 (2019.03 ~ 2019.09)</dt><dd>세계 1위</dd></div>
+          <div><dt>Lite-Mono 대비 파라미터 감소</dt><dd>50.5%</dd></div>
         </dl>
       </section>
+    </div>
 
-      <section class="sec sec--violet career" id="career" aria-labelledby="career-title">
-        <h2 id="career-title">회사 경력</h2>
-        <div class="grid-3">
-
-          <div class="card">
-            <p class="toc-card__no">01</p>
-            <h3 class="career__name"><span class="one">One</span>Predict <span class="num">(19.03 ~ 21.02)</span></h3>
-            <div class="career__body">
-              <p>산업 설비의 이상 탐지 및 고장 예측을 위한 AI 솔루션을 개발하는 딥-테크 기업</p>
-              <p>제조/에너지/발전 인프라를 위한 설비 상태 진단 및 예지보전 솔루션 제공 (SaaS, 플랫폼 등)</p>
-              <p><b>전문연구요원으로 근무</b></p>
-            </div>
-            <p class="pill">Industrial AI</p>
+    <div class="band">
+      <section class="wrap sec" id="process" aria-labelledby="process-title">
+        <div class="split">
+          <div class="split__side">
+            <h2 id="process-title">문제 정의부터 배포까지</h2>
           </div>
+          <ul class="split__main statements">
+            <li>기계 설비, 의료, AR 등 다양한 산업 분야의 스타트업에서 인공지능 기술을 연구/개발하며 <b>각기 다른 도메인의 문제를 풀어왔습니다.</b></li>
+            <li>다양한 산업 도메인을 경험하며, 좋은 AI 모델을 만드는 것 못지않게 <b>문제를 정확히 정의하는 것이 중요</b>하다는 것을 배웠습니다.</li>
+            <li>현상을 분석해 정확한 문제 정의와 해결 방법을 도출하는 연구원이자, 실무에 최적화된 솔루션을 구현하는 엔지니어로 성장하고 있습니다.</li>
+          </ul>
+        </div>
+        <ol class="flowsteps">
+          <li>
+            <span class="n">01</span>
+            <h3>현상 분석</h3>
+            <p>키포인트 위치 불안정 (흔들림)</p>
+            <a href="projects/feet-detection.html#problem-solution">StyleAR Feet Detection</a>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <h3>문제 정의</h3>
+            <p>히트맵 피크가 하나로 병합되어, 좌우 확률 모호성 발생</p>
+            <a href="projects/feet-detection.html#problem-solution">StyleAR Feet Detection</a>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <h3>모델 설계</h3>
+            <p>LPG (Local Planar Guidance) 모듈로 KITTI 벤치마크 세계 1위</p>
+            <a href="projects/monocular-depth-estimation.html#architecture">Monocular Depth Estimation</a>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <h3>최적화</h3>
+            <p>2D Pose Estimation ~438초 → ~154초</p>
+            <a href="projects/multi-view-3d-pose.html#results">Multi-view 3D Pose Estimation</a>
+          </li>
+          <li>
+            <span class="n">05</span>
+            <h3>배포</h3>
+            <p>Galaxy S9 모바일 CPU에서 7~8 ms</p>
+            <a href="projects/portrait-segmentation.html#results">Portrait Binary Segmentation</a>
+          </li>
+        </ol>
+      </section>
+    </div>
 
-          <div class="card">
-            <p class="toc-card__no">02</p>
-            <h3 class="career__name huinno">HUINNO <span class="num">(21.03 ~ 22.05)</span></h3>
-            <div class="career__body">
-              <p>AI 기반 심전도 분석 및 디지털 헬스케어 솔루션을 개발하는 딥-테크 기업</p>
-              <p>의료 기관을 위한 심전도 분석 및 원격 환자 모니터링 솔루션 제공 (디바이스, 플랫폼)</p>
-              <p><b>전문연구요원으로 근무</b></p>
+    <div class="wrap">
+
+      <section class="sec" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">프로젝트</h2>
+        <p class="legend">
+          <span><b>회사 경력</b> On-device inference, Ultra-lightweight</span>
+          <span><b>대학원 연구</b> Visual Scene Understanding</span>
+          <span><b>개인 프로젝트</b> Playground</span>
+        </p>
+        <div class="pgrid">
+
+          <a class="pcard" href="projects/portrait-segmentation.html">
+            <div class="pcard__thumb"><img src="assets/img/thumbs/portrait.webp" width="800" height="500" alt="인물 영역이 붉게 겹쳐 표시된 추론 결과 장면"></div>
+            <div class="pcard__body">
+              <span class="chip chip--accent">DEEPIXEL · NAVER ETECH</span>
+              <h3>Ultra-lightweight Portrait Binary Segmentation</h3>
+              <p>Galaxy S9 모바일 CPU에서 <strong>7~8 ms</strong>, 벤치마크 세 종 모두 목표 모델보다 높은 정확도</p>
+              <span class="pcard__more">자세히 보기</span>
             </div>
-            <p class="pill pill--blue">Medical AI</p>
-          </div>
+          </a>
 
-          <div class="card">
-            <p class="toc-card__no">03</p>
-            <h3 class="career__name deepixel">DEEPI<span class="x">X</span>EL <span class="num">(22.06 ~ )</span></h3>
-            <div class="career__body">
-              <p>컴퓨터 비전을 이용한 알고리즘을 연구/개발하는 딥-테크 스타트업</p>
-              <p>주얼리/뷰티/패션 AR 커머스를 위한 모바일 최적화 가상 착용 솔루션 제공 (SDK, SaaS 등)</p>
+          <a class="pcard" href="projects/multi-view-3d-pose.html">
+            <div class="pcard__thumb"><img src="assets/img/thumbs/pose.webp" width="800" height="500" alt="실내 연습장에서 드리블하는 선수가 초록 상자로 검출된 장면"></div>
+            <div class="pcard__body">
+              <span class="chip chip--accent">DEEPIXEL · 갤로핑</span>
+              <h3>Multi-view 3D Pose Estimation</h3>
+              <p>4대 카메라 기반 축구 드리블 자세 분석. 2D Pose Estimation <strong>~438초 → ~154초</strong></p>
+              <span class="pcard__more">자세히 보기</span>
             </div>
-            <p class="pill pill--gold">Computer Vision</p>
-          </div>
+          </a>
 
+          <a class="pcard" href="projects/feet-detection.html">
+            <div class="pcard__thumb"><img src="assets/img/thumbs/feet.webp" width="800" height="500" alt="양발이 빨간색과 파란색 마스크와 3D 상자로 검출된 장면"></div>
+            <div class="pcard__body">
+              <span class="chip chip--accent">DEEPIXEL · StyleAR</span>
+              <h3>Lightweight Feet Detection &amp; 6-DoF 3D Pose Estimation</h3>
+              <p>모바일 CPU 환경에서 동작하는 on-device AI 기반 <strong>실시간 발(Feet) 탐지</strong></p>
+              <span class="pcard__more">자세히 보기</span>
+            </div>
+          </a>
+
+          <a class="pcard" href="projects/monocular-depth-estimation.html">
+            <div class="pcard__thumb"><img src="assets/img/thumbs/mde.webp" width="800" height="500" alt="주택가 도로에 주차된 빨간 자동차 사진"></div>
+            <div class="pcard__body">
+              <span class="chip">대학원 연구</span>
+              <h3>Monocular Depth Estimation</h3>
+              <p>From Big to Small (BTS). KITTI 공식 뎁스 예측 벤치마크 리더보드 <strong>세계 1위</strong></p>
+              <span class="pcard__more">자세히 보기</span>
+            </div>
+          </a>
+
+          <a class="pcard" href="projects/semantic-segmentation.html">
+            <div class="pcard__thumb"><img src="assets/img/thumbs/seg.webp" width="800" height="500" alt="도로 장면을 클래스별 색으로 나눈 세그멘테이션 결과"></div>
+            <div class="pcard__body">
+              <span class="chip">대학원 연구</span>
+              <h3>Semantic Segmentation</h3>
+              <p>Multi-scale Dilated Convolution of Dense Structure. <strong>76.60% → 77.40%</strong></p>
+              <span class="pcard__more">자세히 보기</span>
+            </div>
+          </a>
+
+          <a class="pcard" href="projects/thesis-mentoring.html">
+            <div class="pcard__thumb"><img src="assets/img/thumbs/thesis.webp" width="800" height="500" alt="보라색에서 노란색으로 표현한 깊이 추정 결과"></div>
+            <div class="pcard__body">
+              <span class="chip">개인 프로젝트</span>
+              <h3>석사 논문 멘토링: 실시간 자가 지도 단안 깊이 추정</h3>
+              <p>Lite-Mono 대비 파라미터 <strong>50.5% 감소</strong>, Jetson Orin Nano 추론 속도 46~52% 향상</p>
+              <span class="pcard__more">자세히 보기</span>
+            </div>
+          </a>
+
+        </div>
+        <p class="others">그 밖의 개인 프로젝트: Workout Pose Estimation &amp; Tracking, 해커스 · 자율주행 강의</p>
+      </section>
+
+      <section class="sec" id="research" aria-labelledby="research-title">
+        <div class="split">
+          <div class="split__side">
+            <h2 id="research-title">대학원 연구 경험</h2>
+            <p>한양대 (서울) - 로봇 지능 및 제어 연구실 (INCORL), 지도 교수님: 서일홍</p>
+          </div>
+          <div class="split__main">
+            <dl class="facts">
+              <dt>연구 분야</dt>
+              <dd>
+                <p>Path Planning | Robot Manipulation | Navigation | <span class="hl-green">Recognition</span></p>
+                <p>→ 로봇 자율주행의 딥러닝 기반 장애물 회피를 위한 컴퓨터 비전 연구</p>
+              </dd>
+              <dt>프로젝트 활동</dt>
+              <dd>
+                <p>환경변화에 스스로 대응하고 처음 가는 환경에서도 목표장소에 도달할 수 있는 딥러닝 기반 서비스 로봇용 실내 자율주행 원천기술 개발</p>
+                <p class="num note">(2017.09.01 ~ 2021.12.31)</p>
+              </dd>
+            </dl>
+            <h3 class="sub">Paper</h3>
+            <dl class="paperlist">
+              <div>
+                <dt>arXiv</dt>
+                <dd><a href="projects/monocular-depth-estimation.html">From Big to Small: Multi-Scale Local Planar Guidance for Monocular Depth Estimation</a> (2저자) <span class="note num">Citation: 1,026회 (2026.04 기준)</span></dd>
+              </div>
+              <div>
+                <dt>2019 한국 로봇 학회</dt>
+                <dd><a href="projects/semantic-segmentation.html">Semantic Segmentation with Multi-scale Dilated Convolution of Dense Structure</a> (1저자)</dd>
+              </div>
+              <div>
+                <dt>석사 학위 논문</dt>
+                <dd>심층 신경망에서 더욱 넓은 수용 영역에서의 컨볼루션과 이들의 조밀한 조합을 이용한 영상 내 물체 인식 및 분할 기술</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
-      <section class="close" id="contact" aria-labelledby="close-title">
-        <h2 id="close-title">Thank You</h2>
-        <p class="close__name">Myungkyu Han</p>
-        <p class="close__links">
-          <a href="mailto:audrbz@naver.com">audrbz@naver.com</a>
-          <a href="https://github.com/MKHan91">github.com/MKHan91</a>
-        </p>
+      <section class="sec" id="career" aria-labelledby="career-title">
+        <h2 id="career-title">회사 경력</h2>
+        <ol class="tl">
+          <li>
+            <p class="tl__when">22.06 ~</p>
+            <div>
+              <div class="tl__head"><h3>DEEPIXEL</h3><span class="chip">Computer Vision</span></div>
+              <div class="tl__body">
+                <p>컴퓨터 비전을 이용한 알고리즘을 연구/개발하는 딥-테크 스타트업</p>
+                <p>주얼리/뷰티/패션 AR 커머스를 위한 모바일 최적화 가상 착용 솔루션 제공 (SDK, SaaS 등)</p>
+              </div>
+              <p class="tl__links">
+                <a href="projects/portrait-segmentation.html">Portrait Binary Segmentation</a>
+                <a href="projects/multi-view-3d-pose.html">Multi-view 3D Pose Estimation</a>
+                <a href="projects/feet-detection.html">StyleAR Feet Detection</a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="tl__when">21.03 ~ 22.05</p>
+            <div>
+              <div class="tl__head"><h3>HUINNO</h3><span class="chip">Medical AI</span></div>
+              <div class="tl__body">
+                <p>AI 기반 심전도 분석 및 디지털 헬스케어 솔루션을 개발하는 딥-테크 기업</p>
+                <p>의료 기관을 위한 심전도 분석 및 원격 환자 모니터링 솔루션 제공 (디바이스, 플랫폼)</p>
+                <p><b>전문연구요원으로 근무</b></p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <p class="tl__when">19.03 ~ 21.02</p>
+            <div>
+              <div class="tl__head"><h3>OnePredict</h3><span class="chip">Industrial AI</span></div>
+              <div class="tl__body">
+                <p>산업 설비의 이상 탐지 및 고장 예측을 위한 AI 솔루션을 개발하는 딥-테크 기업</p>
+                <p>제조/에너지/발전 인프라를 위한 설비 상태 진단 및 예지보전 솔루션 제공 (SaaS, 플랫폼 등)</p>
+                <p><b>전문연구요원으로 근무</b></p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="cta" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">함께 이야기 나눠요</h2>
+        <p>컴퓨터 비전 기술이 실험실을 넘어 실제 환경에서 가치를 만들 수 있도록, 문제 정의부터 모델 설계와 최적화·배포까지 연결하는 일을 좋아합니다.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:audrbz@naver.com">audrbz@naver.com</a>
+          <a class="btn btn--ghost" href="https://github.com/MKHan91">github.com/MKHan91</a>
+        </div>
       </section>
 
     </div>
