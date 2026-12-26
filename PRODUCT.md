@@ -81,3 +81,4 @@ delegated: 정적 HTML/CSS (빌드 도구 없음). GitHub Pages의 `mkhan91.gith
 - DEEPIXEL 경력 칸에는 DEEPIXEL의 코어 기술을 설명하는 YouTube Shorts 영상을 펼쳐 보는 형태로 둔다. (사용자 확인: GitHub 프로필의 Technical Video 1)
 - 개인 프로젝트에 "VQ-Font: 비정형 한글 손글씨 Few-Shot 폰트 생성"을 추가했다. (사용자 요청) 내용과 수치, 그림은 공개 저장소 github.com/MKHan91/VQ-Font-Irregular-Handwriting의 README와 실험 보고서에서만 가져온다. 기간, 역할, 팀 구성은 받은 것이 없어 적지 않는다. 학습 곡선 그림은 본문 수치와 바로 대응되지 않아 넣지 않았다.
 - 프로젝트 순서(개인 프로젝트): 석사 논문 멘토링 → VQ-Font 한글 손글씨.
+- "On-device inference, Ultra-lightweight"는 회사 경력 전체가 아니라 DEEPIXEL 칸에 표시한다. (사용자 요청)
