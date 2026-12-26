@@ -311,6 +311,9 @@ var { font-style: italic; }
 .flowsteps > li:last-child::after { background: var(--accent); }
 .flowsteps .n { color: var(--accent); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .flowsteps h3 { font-size: 1.375rem; font-weight: 700; margin-top: 0.1rem; }
+.flowsteps__say { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.55; font-weight: 600; color: var(--ink); }
+.flowsteps__eg { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.55; color: var(--muted); }
+.flowsteps__eg span { margin-right: 0.25rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 0.8125rem; }
 
 /* ---------- home: project cards ---------- */
 
